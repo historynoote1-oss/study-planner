@@ -119,13 +119,13 @@ nav .on:hover{background:var(--btn);color:var(--onbtn)}
 #au .lk{display:block;width:100%;border:0;background:transparent;color:var(--act);font:.88rem var(--fb);padding:8px;cursor:pointer}
 #au .lk:hover{background:transparent;text-decoration:underline}
 #au .er{min-height:1.4em;color:var(--w);font-size:.88rem;text-align:center;margin:0 0 8px}
-</style></head><body><header class="tb"><div class="brand"><span class="lg">م</span><b>منظّم المذاكرة</b></div><span class="dt" id="tbd"></span></header><main id="v"></main><div id="t" role="status"></div><nav id="n"></nav><div id="au"><div class="bx"><h1>منظّم المذاكرة</h1><p id="au_s">جاري التحميل...</p><div id="au_f" hidden><input id="au_e" type="email" placeholder="الإيميل" autocomplete="username" inputmode="email"><input id="au_p" type="password" placeholder="كلمة السر (6 حروف أو أكتر)" autocomplete="current-password"><div class="er" id="au_er"></div><button class="pb" id="au_go">دخول</button><button class="lk" id="au_sw">معنديش حساب؟ سجّل حساب جديد</button><button class="lk" id="au_rs">نسيت كلمة السر</button><button class="lk" id="au_sk">متابعة بدون حساب (على الجهاز ده بس)</button></div></div></div><script>
+</style></head><body><header class="tb"><div class="brand"><span class="lg">م</span><b>منظّم المذاكرة</b></div><span class="dt" id="tbd"></span></header><main id="v"></main><div id="t" role="status"></div><nav id="n"></nav><script>window.addEventListener('error',function(e){var p=document.getElementById('au_s');if(p&&!window.__mzok)p.textContent='خطأ: '+(e.message||'?')+' (سطر '+(e.lineno||'?')+')'});setTimeout(function(){var p=document.getElementById('au_s'),a=document.getElementById('au');if(!window.__mzok&&p&&a&&!a.hidden&&!/خطأ/.test(p.textContent))p.textContent='لسه بيحمّل... لو طوّل، اعمل تحديث كامل للصفحة'},9000)</script><div id="au"><div class="bx"><h1>منظّم المذاكرة</h1><p id="au_s">جاري التحميل...</p><div id="au_f" hidden><input id="au_e" type="email" placeholder="الإيميل" autocomplete="username" inputmode="email"><input id="au_p" type="password" placeholder="كلمة السر (6 حروف أو أكتر)" autocomplete="current-password"><div class="er" id="au_er"></div><button class="pb" id="au_go">دخول</button><button class="lk" id="au_sw">معنديش حساب؟ سجّل حساب جديد</button><button class="lk" id="au_rs">نسيت كلمة السر</button><button class="lk" id="au_sk">متابعة بدون حساب (على الجهاز ده بس)</button></div></div></div><script>
 const $=s=>document.querySelector(s),D=864e5;
 /* قراءة قيمة: خانة وقت 24 ساعة (ساعة:دقيقة) أو عنصر عادي */
 const v=id=>{const e=$('#'+id);if(!e)return'';if(e.classList.contains('tp')){const a=e.querySelector('.th').value;return a?a+':'+e.querySelector('.tn').value:''}return e.value};
 const ds=d=>{const z=new Date(d);return z.getFullYear()+'-'+String(z.getMonth()+1).padStart(2,0)+'-'+String(z.getDate()).padStart(2,0)};
 const pd=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)},add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
-const tm=t=>+t.slice(0,2)*60+ +t.slice(3),mm=n=>String(Math.floor(n/60)).padStart(2,0)+':'+String(n%60).padStart(2,0),h=m=>Math.round(m/6)/10,uid=()=>Math.random().toString(36).slice(2,9),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tm=t=>+t.slice(0,2)*60+ +t.slice(3),mm=n=>String(Math.floor(n/60)).padStart(2,0)+':'+String(n%60).padStart(2,0),h=m=>Math.round(m/6)/10,uid=()=>Math.random().toString(36).slice(2,9),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const T={new:'جديد',old:'قديم',rev:'مراجعة',ext:'حل إضافي',rest:'راحة أو نوم',oth:'أخرى'},ST=['سمعت الشرح','ذاكرت من الكتاب','حليت','صححت'],IV=[1,3,7,21,45],DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],SD=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
 const SB=[['عربي',2],['إنجليزي',2],['رياضيات',4],['فيزياء',3],['كيمياء',3]],WO=[[1,'أهمية قليلة'],[2,'متوسطة'],[3,'عالية'],[4,'عالية جدا']],nrm=s=>String(s).replace(/[إأآ]/g,'ا').trim();
 const WV=1,MXD={'عربي':80,'عربيه':80,'انجليزي':60,'انجليزيه':60,'رياضيات':60,'فيزياء':60,'كيمياء':60},WK=s=>String(s).replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,'').replace(/^(اللغه|لغه)/,'').replace(/^ال/,''),WF={pf:{1:.9,2:1,3:1.08,4:1.15},dl:.35,bk:.2,ng:.2,nw:.25,lo:.85,hi:1.2,win:14,min:180,cnt:3,band:5};
@@ -192,7 +192,7 @@ list.forEach(r=>{by[r.s.id]=r;if(r.isI&&sr>0){r.tg=r.raw/sr*100;r.ac=totI>0?r.a.
 if(r.fc.dl>=40)r.why.push('عندها مهام قريبة التسليم');if(r.off!=null&&r.off>=22)r.why.push('وزنها الرسمي مرتفع');if(r.fc.bk>=60)r.why.push('عندك تراكمات كتير فيها');if(r.fc.ng>=60&&r.gap!=null)r.why.push('ما سجلتش إنجاز فيها من فترة');if(ok&&r.bg!=null&&r.bg>WF.band)r.why.push('واخدة أقل من حصتها المستهدفة');if(r.fc.nw>=60)r.why.push('عليها شغل جديد كتير')});
 return{list,by,ok,totI,nT}}
 function bal(){return WT().list}
-const wr=(id,n=2)=>((WT().by[id]||{}).why||[]).slice(0,n),wpr=id=>{const r=WT().by[id];if(!r)return 8;return(r.tg!=null?wcl(Math.round(r.tg*.55),4,15):8)+(r.ok&&r.bg!=null&&r.bg>WF.band?Math.min(5,Math.round(r.bg/3)):0)},wsc=(id,g)=>{const r=WT().by[id];return(r&&r.tg!=null?r.tg*1.5:18)+Math.min(30,(g??10)*3)+(r&&r.ok&&r.bg!=null&&r.bg>0?Math.min(10,r.bg):0)};
+const wr=(id,n=2)=>((WT().by[id]||{}).why||[]).slice(0,n),wpr=id=>{const r=WT().by[id];if(!r)return 8;return(r.tg!=null?wcl(Math.round(r.tg*.55),4,15):8)+(r.ok&&r.bg!=null&&r.bg>WF.band?Math.min(5,Math.round(r.bg/3)):0)},wsc=(id,g)=>{const r=WT().by[id];return(r&&r.tg!=null?r.tg*1.5:18)+Math.min(30,(g==null?10:g)*3)+(r&&r.ok&&r.bg!=null&&r.bg>0?Math.min(10,r.bg):0)};
 
 /* ===== فحص منطق الدرس لمهمة واحدة ===== */
 function blk(t){const l=t.les&&L(t.les);if(!l)return'';
@@ -348,7 +348,7 @@ function wbal(){const W=WT(),st={bal:'متوازن تقريبًا',under:'أقل
 return `<section><h2>التوازن بين المواد (آخر ${WF.win} يوم)</h2><small>مقارنة النسبة المستهدفة بمدة المهام المكتملة المسجلة (مش وقت التركيز الفعلي). استرشادي فقط. الشريط الرمادي: المستهدفة، والأخضر: المسجلة.</small>${W.ok?'':`<p>لا توجد بيانات كافية للحكم على التوازن حتى الآن. (مسجل ${W.totI} د من ${WF.min} د، و${W.nT} مهام مكتملة من ${WF.cnt})</p>`}${W.list.map(r=>{const k=!r.isI?'na':!W.ok?'nd':Math.abs(r.bg)<=WF.band?'bal':r.bg>0?'under':'over',a=r.a;
 return `<div><b>${E(r.s.name)}</b> <small>${st[k]}</small>${r.isI?`<div class="bar tg sm"><i style="width:${r.tg}%"></i></div><div class="bar sm"><i style="width:${W.ok?r.ac:0}%"></i></div>`:''}<small>${sp(r.isI&&'المستهدفة '+wpc(r.tg),r.isI&&(W.ok?'المسجلة '+wpc(r.ac):'المسجلة: —'),r.isI&&W.ok&&'الفرق '+sg(r.bg),'منجز '+a.m+' د','تراكمات '+a.bk+' د'+(a.bkE?' (+'+a.bkE+' د مقدّرة)':''),'البيانات: '+(W.ok?'كافية':'غير كافية'),'موثوقية المادة: '+WCV[r.cv],r.gap!=null?'آخر نشاط من '+r.gap+' يوم':'لسه مفيش نشاط مسجل')}</small></div>`}).join('')||'<p>أضف مواد الأول.</p>'}${wwhy()}</section>`}
 document.addEventListener('change',e=>{const d=e.target.dataset;if(!d||(d.mx==null&&d.inc==null))return;const s=S.subs.find(x=>x.id==(d.mx!=null?d.mx:d.inc));if(!s)return;
-if(d.mx!=null){const raw=e.target.value.trim();if(raw===''){s.examMaxScore=MXD[WK(s.name)]??null;if(s.examMaxScore!=null)msg('رجعت للدرجة الافتراضية')}else{const n=Math.round(+raw);if(!Number.isFinite(n)||n<1||n>1000){msg('اكتب درجة بين 1 و1000');render();return}s.examMaxScore=n}}else s.inTotal=!!e.target.checked;
+if(d.mx!=null){const raw=e.target.value.trim();if(raw===''){s.examMaxScore=(MXD[WK(s.name)]==null?null:MXD[WK(s.name)]);if(s.examMaxScore!=null)msg('رجعت للدرجة الافتراضية')}else{const n=Math.round(+raw);if(!Number.isFinite(n)||n<1||n>1000){msg('اكتب درجة بين 1 و1000');render();return}s.examMaxScore=n}}else s.inTotal=!!e.target.checked;
 pvp=pv;pv=null;run(()=>{})});
 function vSubs(){const miss=SB.filter(([n])=>!S.subs.some(s=>nrm(s.name)==nrm(n))).map(x=>x[0]);
 return (miss.length?`<section><button class="p" data-a="sd5">أضف المواد الناقصة: ${miss.join('، ')}</button></section>`:'')+WEX()+`<section><h2>مادة جديدة</h2><div class="f"><input id="sn" placeholder="اسم المادة"><select id="sw">${opt(WO,2)}</select><input id="sx" type="number" inputmode="numeric" min="1" max="1000" placeholder="الدرجة النهائية (اختياري)"></div><button class="p" data-a="as">أضف المادة</button></section>`+S.subs.map(s=>{const ls=S.les.filter(l=>l.sub==s.id),pr=k=>{const a=ls.filter(l=>l.k==k),d=a.filter(l=>l.done).length;return`<div>${k=='old'?'القديم':'الجديد'}: ${d} من ${a.length}<div class="bar"><i style="width:${a.length?d*100/a.length:0}%"></i></div></div>`};
@@ -394,11 +394,11 @@ if(!ti)return nb('اكتب اسم المهمة');if(!(tu>=5&&tu<=480))return nb(
 const dd=ty=='rest'?'':v('tdd'),dz=dd?v('tdt'):'';if(!dd&&v('tdt')&&ty!='rest')return nb('اختار تاريخ التسليم');if(dd&&(!te0||(te0.due||'')!=dd||(te0.dtm||'')!=dz)&&dpast(dd,dz))return nb('موعد التسليم فات أو اليوم بدأ. اختار يوم جاي أو حدّد ساعة لسه جاية');
 const keep=!!(te0&&(te0.done||te0.date&&te0.date!='-'&&te0.dur==tu&&te0.type==ty&&(te0.due||'')==dd&&(te0.dtm||'')==dz));
 let placed=null;const c=chk(()=>{const f={title:ti,type:ty,sub:s,les:tl,dur:tu,due:dd,dtm:dz};let t=te0;const isNew=!t;if(t)Object.assign(t,f);else t=mk(f);
-if(ty=='rev'){t.rk=tz.rk;if(isNew||t.st==null)t.st=tl?Math.min(IV.length-1,S.tasks.filter(x=>x.id!=t.id&&x.les==tl&&x.type=='rev'&&x.rk==t.rk&&x.done).reduce((m,x)=>Math.max(m,(x.st??-1)+1),0)):0}else{t.rk='';t.st=null;t.pend=0}
+if(ty=='rev'){t.rk=tz.rk;if(isNew||t.st==null)t.st=tl?Math.min(IV.length-1,S.tasks.filter(x=>x.id!=t.id&&x.les==tl&&x.type=='rev'&&x.rk==t.rk&&x.done).reduce((m,x)=>Math.max(m,(x.st==null?-1:x.st)+1),0)):0}else{t.rk='';t.st=null;t.pend=0}
 placed=t;if(!keep){t.date='-';t.time='';autoPlace(t);t.auto=1}});
 const was=eid;eid=null;if(!c)msg((was?'اتحفظ التعديل':'اتضافت المهمة')+(!keep&&placed&&placed.date>=t0?' ورتّبها الموقع يوم '+dl(placed.date)+(placed.time?' الساعة '+fm(placed.time):''):''))},
-as:()=>{const n=v('sn').trim();if(!n)return msg('اكتب اسم المادة');if(S.subs.some(s=>nrm(s.name)==nrm(n)))return msg('المادة موجودة');{const sx=Math.round(+v('sx'));S.subs.push({id:uid(),name:n,w:+v('sw'),examMaxScore:Number.isFinite(sx)&&sx>=1&&sx<=1000?sx:(MXD[WK(n)]??null)})}},
-sd5:()=>{SB.forEach(([n,w])=>{if(!S.subs.some(s=>nrm(s.name)==nrm(n)))S.subs.push({id:uid(),name:n,w,examMaxScore:MXD[WK(n)]??null})})},
+as:()=>{const n=v('sn').trim();if(!n)return msg('اكتب اسم المادة');if(S.subs.some(s=>nrm(s.name)==nrm(n)))return msg('المادة موجودة');{const sx=Math.round(+v('sx'));S.subs.push({id:uid(),name:n,w:+v('sw'),examMaxScore:Number.isFinite(sx)&&sx>=1&&sx<=1000?sx:(MXD[WK(n)]==null?null:MXD[WK(n)])})}},
+sd5:()=>{SB.forEach(([n,w])=>{if(!S.subs.some(s=>nrm(s.name)==nrm(n)))S.subs.push({id:uid(),name:n,w,examMaxScore:(MXD[WK(n)]==null?null:MXD[WK(n)])})})},
 ds:i=>{if(confirm('حذف المادة ودروسها ومهامها؟')){S.subs=S.subs.filter(s=>s.id!=i);S.les=S.les.filter(l=>l.sub!=i);S.tasks=S.tasks.filter(t=>t.sub!=i);S.sug=S.sug.filter(g=>S.les.some(l=>l.id==g.les))}},
 al:i=>{const k=v('bk'+i),ex=new Set(S.les.filter(l=>l.sub==i&&l.k==k).map(l=>l.title));let n=0;v('bl'+i).split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>{if(ex.has(x))return;ex.add(x);n++;S.les.push({id:uid(),sub:i,title:x,k,s:[0,0,0,0],done:0,dd:null})});msg(n?`اتضاف ${n} درس`:'مفيش دروس جديدة (المكرر اتتجاهل)')},
 dl:i=>{S.les=S.les.filter(l=>l.id!=i);S.sug=S.sug.filter(g=>g.les!=i);S.tasks=S.tasks.filter(t=>!(t.les==i&&t.type=='rev'&&!t.done));S.tasks.forEach(t=>{if(t.les==i){t.les='';t.pend=0}})},
@@ -504,4 +504,46 @@ if(!sn.exists){if(sn.metadata&&sn.metadata.fromCache)return cst('بيستنى ا
 const rd=cp(sn.data());
 if(!force&&(S.cts||0)>(rd.cts||0)){await doPush();return}
 if(force||(rd.cts||0)>(S.cts||0)){S=norm(carryW(S,rd));try{localStorage.setItem('mz1',JSON.stringify(S))}catch(e){}CL.dirty=0;if(idle())render();cst('✓ اتحمّلت آخر نسخة من السحابة')}else cst('✓ متزامن')}catch(e){console.error(e);cst('⚠ فشل الاتصال بالسحابة ['+((e&&(e.code||e.message))||'?')+']')}};
-const cloudUI=()=>CL.user?`<section><h2>حسابك والمزامنة</h2><small>داخل بحساب: <b dir="ltr">${E(CL.user)}</b><br>بياناتك بتتحفظ تلقائيا، وتفتحها من أي جهاز بنفس الإيميل وكلمة السر.</small><div class="f"><button data-c="sync">زامن دلوقتي</button><button data-c="out">تسجيل خروج</button></div><small id="cl_st">${E(CL.st)}</small></section>`:`<section><h2>حسابك والمزامنة</h2><s
+const cloudUI=()=>CL.user?`<section><h2>حسابك والمزامنة</h2><small>داخل بحساب: <b dir="ltr">${E(CL.user)}</b><br>بياناتك بتتحفظ تلقائيا، وتفتحها من أي جهاز بنفس الإيميل وكلمة السر.</small><div class="f"><button data-c="sync">زامن دلوقتي</button><button data-c="out">تسجيل خروج</button></div><small id="cl_st">${E(CL.st)}</small></section>`:`<section><h2>حسابك والمزامنة</h2><small>مش داخل بحساب، فبياناتك على الجهاز ده بس.</small><div class="f"><button data-c="login">تسجيل الدخول / حساب جديد</button></div><small id="cl_st">${E(CL.st)}</small></section>`;
+/* شاشة الدخول */
+const AU={m:'in',b:0};
+const auEl=id=>document.getElementById(id);
+const auShow=(f,s)=>{auEl('au').hidden=false;auEl('au_f').hidden=!f;auEl('au_s').textContent=s||''};
+const auHide=()=>{auEl('au').hidden=true};
+const auMode=m=>{AU.m=m;const up=m=='up';auEl('au_go').textContent=up?'إنشاء الحساب':'دخول';auEl('au_sw').textContent=up?'عندي حساب؟ سجّل دخول':'معنديش حساب؟ سجّل حساب جديد';auEl('au_p').autocomplete=up?'new-password':'current-password';auEl('au_rs').style.display=up?'none':'';auEl('au_er').textContent='';auEl('au_s').textContent=up?'اعمل حساب جديد وبياناتك تتنقل له':'سجّل دخول علشان تفتح بياناتك من أي جهاز'};
+const auErr=e=>{const c=(e&&e.code)||'';return({'auth/invalid-credential':'الإيميل أو كلمة السر غلط','auth/wrong-password':'الإيميل أو كلمة السر غلط','auth/user-not-found':'الإيميل أو كلمة السر غلط','auth/invalid-email':'الإيميل مش مكتوب صح','auth/email-already-in-use':'الإيميل ده متسجل قبل كده، جرّب تسجّل دخول','auth/weak-password':'كلمة السر لازم تكون 6 حروف أو أكتر','auth/missing-password':'اكتب كلمة السر','auth/network-request-failed':'مفيش اتصال بالإنترنت','auth/too-many-requests':'محاولات كتير، استنى شوية وجرّب تاني','auth/operation-not-allowed':'تسجيل الإيميل مش مفعّل في Firebase (Authentication ← Sign-in method)','auth/unauthorized-domain':'الدومين ده لسه مش مضاف في Firebase (Authorized domains)'})[c]||('حصلت مشكلة ('+(c||'غير معروفة')+')')};
+auEl('au_sw').onclick=()=>auMode(AU.m=='in'?'up':'in');
+auEl('au_sk').onclick=()=>{AU.skip=1;auHide()};
+auEl('au_rs').onclick=async()=>{const e=auEl('au_e').value.trim();if(!e)return auEl('au_er').textContent='اكتب الإيميل الأول';try{await FBX.reset(e);auEl('au_er').textContent='✓ بعتنالك رابط تغيير كلمة السر على الإيميل'}catch(x){auEl('au_er').textContent=auErr(x)}};
+const auGo=async()=>{if(!FBX||AU.b)return;const e=auEl('au_e').value.trim(),p=auEl('au_p').value;if(!e||!p)return auEl('au_er').textContent='اكتب الإيميل وكلمة السر';AU.b=1;auEl('au_go').disabled=true;auEl('au_er').textContent='⏳';try{await(AU.m=='up'?FBX.signup(e,p):FBX.login(e,p));auEl('au_er').textContent='';auEl('au_p').value=''}catch(x){auEl('au_er').textContent=auErr(x)}AU.b=0;auEl('au_go').disabled=false};
+auEl('au_go').onclick=auGo;
+auEl('au_p').addEventListener('keydown',e=>{if(e.key=='Enter')auGo()});
+const startCloud=fb=>{FBX=fb;fb.onUser(u=>{AU.got=1;if(u){CL.user=u.email||'';const uid=u.uid;DOC={get:()=>fb.get(uid),set:d=>fb.set(uid,d)};AU.skip=0;auHide();if(idle())render();cloudPull()}else{CL.user='';DOC=null;if(!AU.skip){auMode('in');auShow(1)}if(idle())render()}})};
+if(window.FB)startCloud(window.FB);else if(window.FBERR){auHide();cst('⚠ مش قادر يتصل بخدمة الحساب، شغّال على الجهاز بس')}else{addEventListener('fb-ready',()=>startCloud(window.FB));addEventListener('fb-fail',()=>{auHide();cst('⚠ مش قادر يتصل بخدمة الحساب، شغّال على الجهاز بس')})}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(!b)return;const a=b.dataset.c;
+if(a=='sync')await cloudPull();
+else if(a=='login'){AU.skip=0;auMode('in');auShow(1)}
+else if(a=='out'){if(!confirm('تسجيل الخروج هيمسح بيانات الجهاز ده (بياناتك محفوظة في حسابك). تكمّل؟'))return;try{if(CL.dirty)await doPush();if(CL.dirty)return alert('البيانات لسه ما اتحفظتش في السحابة (مفيش اتصال). اعمل نسخة احتياطية أو حاول تاني بعد ما النت يرجع.')}catch(x){}try{localStorage.removeItem('mz1')}catch(x){}try{await FBX.logout()}catch(x){}location.reload()}});
+addEventListener('online',()=>{if(CL.dirty&&DOC)doPush()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&idle()&&DOC)cloudPull()});
+
+setTimeout(()=>{if(!AU.got&&!auEl('au').hidden&&auEl('au_f').hidden){auShow(1);auMode('in');auEl('au_s').textContent='الاتصال بالخدمة بطيء. تقدر تستنى، أو تتابع بدون حساب وتسجّل دخول بعدين.'}},6000);
+save(0);render();window.__mzok=1;
+</script><script type="module">
+(async()=>{try{
+const V="13.5.1",B="https://www.gstatic.com/firebasejs/"+V+"/";
+const [A,Au,Fs]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
+const app=A.initializeApp({apiKey:"AIzaSyBv3OB2uxzYepStxtBi6e5fFYxerqs-BMc",authDomain:"study-8a340.firebaseapp.com",projectId:"study-8a340",storageBucket:"study-8a340.firebasestorage.app",messagingSenderId:"295257037586",appId:"1:295257037586:web:cf50e1ec1d9a29642b31cb"});
+const auth=Au.getAuth(app),db=Fs.getFirestore(app);
+window.FB={
+ onUser:cb=>Au.onAuthStateChanged(auth,cb),
+ login:(e,p)=>Au.signInWithEmailAndPassword(auth,e,p),
+ signup:(e,p)=>Au.createUserWithEmailAndPassword(auth,e,p),
+ logout:()=>Au.signOut(auth),
+ reset:e=>Au.sendPasswordResetEmail(auth,e),
+ get:async uid=>{const s=await Fs.getDoc(Fs.doc(db,"users",uid));return{exists:s.exists(),data:()=>s.data(),metadata:s.metadata}},
+ set:(uid,d)=>Fs.setDoc(Fs.doc(db,"users",uid),d)
+};
+dispatchEvent(new Event("fb-ready"));
+}catch(e){window.FBERR=1;dispatchEvent(new Event("fb-fail"))}})();
+</script></body></html>

@@ -56,7 +56,18 @@ nav .on{background:var(--acs);color:var(--act);font-weight:600}
 .ev.pv .bx{border:1px solid var(--ac)}
 .ev.now .bx{background:var(--ac);color:var(--onac);padding:0 12px;font-size:.85rem}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><main id="v"></main><div id="t" role="status"></div><nav id="n"></nav><script>
+
+#au{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+#au[hidden]{display:none}
+#au .bx{width:100%;max-width:380px;background:var(--c);border:1px solid var(--bd);border-radius:22px;padding:24px 20px;box-shadow:var(--sh)}
+#au h1{font-size:1.25rem;margin:0 0 4px;text-align:center}
+#au p{margin:0 0 14px;text-align:center;color:var(--mut);font-size:.9rem}
+#au input{width:100%;font:16px system-ui,sans-serif;padding:12px 14px;margin:0 0 10px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--ink);direction:ltr;text-align:left}
+#au .pb{width:100%;border:0;border-radius:14px;padding:12px;background:var(--ac);color:var(--onac);font:600 1rem system-ui,sans-serif;cursor:pointer}
+#au .pb:disabled{opacity:.6}
+#au .lk{display:block;width:100%;border:0;background:transparent;color:var(--act);font:.88rem system-ui,sans-serif;padding:8px;cursor:pointer}
+#au .er{min-height:1.4em;color:var(--w);font-size:.88rem;text-align:center;margin:0 0 8px}
+</style></head><body><main id="v"></main><div id="t" role="status"></div><nav id="n"></nav><div id="au"><div class="bx"><h1>منظّم المذاكرة</h1><p id="au_s">جاري التحميل...</p><div id="au_f" hidden><input id="au_e" type="email" placeholder="الإيميل" autocomplete="username" inputmode="email"><input id="au_p" type="password" placeholder="كلمة السر (6 حروف أو أكتر)" autocomplete="current-password"><div class="er" id="au_er"></div><button class="pb" id="au_go">دخول</button><button class="lk" id="au_sw">معنديش حساب؟ سجّل حساب جديد</button><button class="lk" id="au_rs">نسيت كلمة السر</button><button class="lk" id="au_sk">متابعة بدون حساب (على الجهاز ده بس)</button></div></div></div><script>
 const $=s=>document.querySelector(s),D=864e5;
 /* قراءة قيمة: خانة وقت 24 ساعة (ساعة:دقيقة) أو عنصر عادي */
 const v=id=>{const e=$('#'+id);if(!e)return'';if(e.classList.contains('tp')){const a=e.querySelector('.th').value;return a?a+':'+e.querySelector('.tn').value:''}return e.value};
@@ -354,22 +365,56 @@ const t=ptask(s);if(t&&!t.done)chk(()=>{t.title=p.name+': '+s.n;t.dur=s.min})})}
 const idle=()=>{const a=document.activeElement;return!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&idle())render()});
 setInterval(()=>{if(clk().d!=t0&&idle())render()},6e4);
-/* ===== المزامنة السحابية (قاعدة بيانات Claude، خاصة بحسابك) ===== */
-const CL={st:'',h:null,dirty:0};let DOC=null;
+/* ===== المزامنة السحابية (Firebase: حساب بإيميل وكلمة سر) ===== */
+const CL={st:'',h:null,dirty:0,user:''};let DOC=null,FBX=null;
 const cst=m=>{CL.st=m;const e=$('#cl_st');if(e)e.textContent=m};
 const cp=o=>JSON.parse(JSON.stringify(o));
 const doPush=async()=>{if(!DOC){CL.dirty=1;return}try{await DOC.set(cp(S));CL.dirty=0;cst('✓ اتحفظ في السحابة '+mm(cai().m))}catch(e){CL.dirty=1;cst('⚠ مفيش اتصال، البيانات محفوظة على الجهاز وهتتزامن بعدين')}};
-const cloudPush=()=>{clearTimeout(CL.h);CL.dirty=1;cst('⏳ جاري الحفظ...');CL.h=setTimeout(doPush,1500)};
-const cloudPull=async force=>{if(!DOC)return cst('السحابة مش متاحة: افتح الرابط وانت داخل بحسابك على Claude');try{cst('⏳ بيتزامن...');const sn=await DOC.get();
+const cloudPush=()=>{clearTimeout(CL.h);CL.dirty=1;cst(DOC?'⏳ جاري الحفظ...':'سجّل دخول علشان بياناتك تتحفظ في السحابة');if(DOC)CL.h=setTimeout(doPush,1500)};
+const cloudPull=async force=>{if(!DOC)return cst('سجّل دخول علشان تتزامن');try{cst('⏳ بيتزامن...');const sn=await DOC.get();
 if(!sn.exists){if(sn.metadata&&sn.metadata.fromCache)return cst('بيستنى الاتصال');await doPush();return}
 const rd=cp(sn.data());
 if(!force&&(S.cts||0)>(rd.cts||0)){await doPush();return}
 if(force||(rd.cts||0)>(S.cts||0)){S=norm(rd);try{localStorage.setItem('mz1',JSON.stringify(S))}catch(e){}CL.dirty=0;if(idle())render();cst('✓ اتحمّلت آخر نسخة من السحابة')}else cst('✓ متزامن')}catch(e){cst('⚠ مفيش اتصال بالسحابة')}};
-const cloudUI=()=>`<section><h2>المزامنة السحابية</h2><small>بياناتك بتتحفظ تلقائيا في حسابك على Claude، وتفتحها من أي جهاز بتدخل منه بنفس الحساب.</small><div class="f"><button data-c="sync">زامن دلوقتي</button></div><small id="cl_st">${E(CL.st)}</small></section>`;
-document.addEventListener('click',async e=>{if(e.target.closest('[data-c]'))await cloudPull()});
-addEventListener('online',()=>{if(CL.dirty)doPush()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&idle())cloudPull()});
-(async()=>{try{if(typeof claude=='undefined')throw 0;const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=u&&await u.id();if(!db||!id)throw 0;DOC=db.doc('data/users/'+id+'/main');cloudPull()}catch(e){cst('السحابة مش متاحة: افتح الرابط وانت داخل بحسابك على Claude')}})();
+const cloudUI=()=>CL.user?`<section><h2>حسابك والمزامنة</h2><small>داخل بحساب: <b dir="ltr">${E(CL.user)}</b><br>بياناتك بتتحفظ تلقائيا، وتفتحها من أي جهاز بنفس الإيميل وكلمة السر.</small><div class="f"><button data-c="sync">زامن دلوقتي</button><button data-c="out">تسجيل خروج</button></div><small id="cl_st">${E(CL.st)}</small></section>`:`<section><h2>حسابك والمزامنة</h2><small>مش داخل بحساب، فبياناتك على الجهاز ده بس.</small><div class="f"><button data-c="login">تسجيل الدخول / حساب جديد</button></div><small id="cl_st">${E(CL.st)}</small></section>`;
+/* شاشة الدخول */
+const AU={m:'in',b:0};
+const auEl=id=>document.getElementById(id);
+const auShow=(f,s)=>{auEl('au').hidden=false;auEl('au_f').hidden=!f;auEl('au_s').textContent=s||''};
+const auHide=()=>{auEl('au').hidden=true};
+const auMode=m=>{AU.m=m;const up=m=='up';auEl('au_go').textContent=up?'إنشاء الحساب':'دخول';auEl('au_sw').textContent=up?'عندي حساب؟ سجّل دخول':'معنديش حساب؟ سجّل حساب جديد';auEl('au_p').autocomplete=up?'new-password':'current-password';auEl('au_rs').style.display=up?'none':'';auEl('au_er').textContent='';auEl('au_s').textContent=up?'اعمل حساب جديد وبياناتك تتنقل له':'سجّل دخول علشان تفتح بياناتك من أي جهاز'};
+const auErr=e=>{const c=(e&&e.code)||'';return({'auth/invalid-credential':'الإيميل أو كلمة السر غلط','auth/wrong-password':'الإيميل أو كلمة السر غلط','auth/user-not-found':'الإيميل أو كلمة السر غلط','auth/invalid-email':'الإيميل مش مكتوب صح','auth/email-already-in-use':'الإيميل ده متسجل قبل كده، جرّب تسجّل دخول','auth/weak-password':'كلمة السر لازم تكون 6 حروف أو أكتر','auth/missing-password':'اكتب كلمة السر','auth/network-request-failed':'مفيش اتصال بالإنترنت','auth/too-many-requests':'محاولات كتير، استنى شوية وجرّب تاني','auth/operation-not-allowed':'تسجيل الإيميل مش مفعّل في Firebase (Authentication ← Sign-in method)','auth/unauthorized-domain':'الدومين ده لسه مش مضاف في Firebase (Authorized domains)'})[c]||('حصلت مشكلة ('+(c||'غير معروفة')+')')};
+auEl('au_sw').onclick=()=>auMode(AU.m=='in'?'up':'in');
+auEl('au_sk').onclick=()=>{AU.skip=1;auHide()};
+auEl('au_rs').onclick=async()=>{const e=auEl('au_e').value.trim();if(!e)return auEl('au_er').textContent='اكتب الإيميل الأول';try{await FBX.reset(e);auEl('au_er').textContent='✓ بعتنالك رابط تغيير كلمة السر على الإيميل'}catch(x){auEl('au_er').textContent=auErr(x)}};
+const auGo=async()=>{if(!FBX||AU.b)return;const e=auEl('au_e').value.trim(),p=auEl('au_p').value;if(!e||!p)return auEl('au_er').textContent='اكتب الإيميل وكلمة السر';AU.b=1;auEl('au_go').disabled=true;auEl('au_er').textContent='⏳';try{await(AU.m=='up'?FBX.signup(e,p):FBX.login(e,p));auEl('au_er').textContent='';auEl('au_p').value=''}catch(x){auEl('au_er').textContent=auErr(x)}AU.b=0;auEl('au_go').disabled=false};
+auEl('au_go').onclick=auGo;
+auEl('au_p').addEventListener('keydown',e=>{if(e.key=='Enter')auGo()});
+const startCloud=fb=>{FBX=fb;fb.onUser(u=>{if(u){CL.user=u.email||'';const uid=u.uid;DOC={get:()=>fb.get(uid),set:d=>fb.set(uid,d)};AU.skip=0;auHide();if(idle())render();cloudPull()}else{CL.user='';DOC=null;if(!AU.skip){auMode('in');auShow(1)}if(idle())render()}})};
+if(window.FB)startCloud(window.FB);else if(window.FBERR){auHide();cst('⚠ مش قادر يتصل بخدمة الحساب، شغّال على الجهاز بس')}else{addEventListener('fb-ready',()=>startCloud(window.FB));addEventListener('fb-fail',()=>{auHide();cst('⚠ مش قادر يتصل بخدمة الحساب، شغّال على الجهاز بس')})}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(!b)return;const a=b.dataset.c;
+if(a=='sync')await cloudPull();
+else if(a=='login'){AU.skip=0;auMode('in');auShow(1)}
+else if(a=='out'){if(!confirm('تسجيل الخروج هيمسح بيانات الجهاز ده (بياناتك محفوظة في حسابك). تكمّل؟'))return;try{if(CL.dirty)await doPush();if(CL.dirty)return alert('البيانات لسه ما اتحفظتش في السحابة (مفيش اتصال). اعمل نسخة احتياطية أو حاول تاني بعد ما النت يرجع.')}catch(x){}try{localStorage.removeItem('mz1')}catch(x){}try{await FBX.logout()}catch(x){}location.reload()}});
+addEventListener('online',()=>{if(CL.dirty&&DOC)doPush()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&idle()&&DOC)cloudPull()});
 
 save(0);render();
+</script><script type="module">
+try{
+const V="13.5.1",B="https://www.gstatic.com/firebasejs/"+V+"/";
+const [A,Au,Fs]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
+const app=A.initializeApp({apiKey:"AIzaSyBv3OB2uxzYepStxtBi6e5fFYxerqs-BMc",authDomain:"study-8a340.firebaseapp.com",projectId:"study-8a340",storageBucket:"study-8a340.firebasestorage.app",messagingSenderId:"295257037586",appId:"1:295257037586:web:cf50e1ec1d9a29642b31cb"});
+const auth=Au.getAuth(app),db=Fs.getFirestore(app);
+window.FB={
+ onUser:cb=>Au.onAuthStateChanged(auth,cb),
+ login:(e,p)=>Au.signInWithEmailAndPassword(auth,e,p),
+ signup:(e,p)=>Au.createUserWithEmailAndPassword(auth,e,p),
+ logout:()=>Au.signOut(auth),
+ reset:e=>Au.sendPasswordResetEmail(auth,e),
+ get:async uid=>{const s=await Fs.getDoc(Fs.doc(db,"users",uid));return{exists:s.exists(),data:()=>s.data(),metadata:s.metadata}},
+ set:(uid,d)=>Fs.setDoc(Fs.doc(db,"users",uid),d)
+};
+dispatchEvent(new Event("fb-ready"));
+}catch(e){window.FBERR=1;dispatchEvent(new Event("fb-fail"))}
 </script></body></html>

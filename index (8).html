@@ -1,0 +1,375 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><title>منظّم المذاكرة</title>
+<meta name="claude:search" content="Arabic study planner for a high-school student. Add subjects and lessons, schedule tasks, spaced-repetition reviews, workload and deadline warnings. Mobile-first, right-to-left. Similar to a study timetable or to-do app."><style>
+:root{--bg:#f4f2ed;--c:#fffefb;--ink:#2d3540;--mut:#667080;--ac:#4a7c6f;--act:#3b6a5d;--acs:#e7efeb;--onac:#fff;--w:#9a5b1a;--ws:#f8efe0;--bd:#e8e4da;--sh:0 1px 2px rgba(40,50,60,.04),0 8px 24px rgba(40,50,60,.05)}
+@media(prefers-color-scheme:dark){:root{--bg:#12171c;--c:#1a2127;--ink:#e3e7eb;--mut:#98a3af;--ac:#8fc4b2;--act:#8fc4b2;--acs:#23332f;--onac:#12201b;--w:#e2b56e;--ws:#2c2619;--bd:#29333c;--sh:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;padding-bottom:104px;-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:auto;padding:20px 16px}
+h2{font-size:1rem;font-weight:600;margin:0 0 .7rem;color:var(--ink)}
+p{margin:.45rem 0}
+small{color:var(--mut);font-size:.85rem}
+section>small{display:block;margin-top:10px}
+section,details{background:var(--c);border:1px solid var(--bd);border-radius:18px;padding:18px 20px;margin:0 0 16px;box-shadow:var(--sh)}
+summary{cursor:pointer;font-weight:600;padding:2px 0}
+details[open]>summary{margin-bottom:10px}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:9px 14px;max-width:100%;transition:background .2s,border-color .2s,color .2s}
+textarea{width:100%;resize:vertical;line-height:1.7}
+button{cursor:pointer;background:transparent}
+button:hover{background:var(--acs);border-color:var(--ac)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input[type=checkbox]{accent-color:var(--ac)}
+label{color:var(--mut);font-size:.9rem}
+.f>label>input:not([type=checkbox]){display:block;width:100%;margin-top:4px}
+.f{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.f>*{flex:1 1 120px}
+.tp{display:flex;gap:4px;align-items:center;margin-top:4px}.tp select{flex:1;min-width:0;padding:9px 6px;text-align:center}
+.r{display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--bd)}
+.g{flex:1;min-width:0}
+.g small{display:flex;flex-wrap:wrap;gap:2px 14px}
+.dn{opacity:.7}.dn b{text-decoration:line-through;color:var(--mut);font-weight:500}
+.ck{width:34px;height:34px;padding:0;flex:none;border-radius:50%;line-height:1}
+.dn .ck{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.p{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.p:hover{background:var(--ac);opacity:.9}
+.wn{background:var(--ws);border-inline-start:3px solid var(--w);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:.95rem}
+.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:3px;transition:width .4s ease}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center}
+.wk small{display:block;font-size:.75rem}
+.wk .ov i{background:var(--w)}.wk .ov small:last-child{color:var(--w);font-weight:700}
+nav{position:fixed;bottom:12px;inset-inline:12px;max-width:460px;margin:auto;display:flex;gap:4px;padding:5px;background:var(--c);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh)}
+nav button{flex:1;border:0;border-radius:15px;padding:11px 4px;background:transparent}
+nav .on{background:var(--acs);color:var(--act);font-weight:600}
+#t{position:fixed;top:14px;inset-inline:14px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.18);font-size:.93rem;display:none;z-index:9}
+.st{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.st button{padding:3px 12px;font-size:.82rem;border-radius:999px}
+.st .y{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.tl{border-inline-start:2px solid var(--bd);padding-inline-start:10px;margin-top:8px}
+.ev{display:flex;gap:10px;padding:4px 0;align-items:flex-start}
+.tc{flex:none;width:54px;direction:ltr;text-align:start;line-height:1.35;padding-top:5px}
+.tc small{display:block}
+.bx{flex:1;min-width:0;background:var(--acs);border-radius:12px;padding:6px 12px}
+.bx small{display:block}
+.ev.fx .bx{background:var(--ws)}
+.ev.rs .bx,.ev.gp .bx,.ev.nt .bx{background:transparent;border:1px dashed var(--bd)}
+.ev.gp .bx{color:var(--mut);font-size:.85rem;padding:2px 12px}
+.ev.dd .bx{opacity:.55}.ev.dd .bx span{text-decoration:line-through}
+.ev.cf .bx{outline:2px solid var(--w)}
+.ev.pv .bx{border:1px solid var(--ac)}
+.ev.now .bx{background:var(--ac);color:var(--onac);padding:0 12px;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main id="v"></main><div id="t" role="status"></div><nav id="n"></nav><script>
+const $=s=>document.querySelector(s),D=864e5;
+/* قراءة قيمة: خانة وقت 24 ساعة (ساعة:دقيقة) أو عنصر عادي */
+const v=id=>{const e=$('#'+id);if(!e)return'';if(e.classList.contains('tp')){const a=e.querySelector('.th').value;return a?a+':'+e.querySelector('.tn').value:''}return e.value};
+const ds=d=>{const z=new Date(d);return z.getFullYear()+'-'+String(z.getMonth()+1).padStart(2,0)+'-'+String(z.getDate()).padStart(2,0)};
+const pd=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)},add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const tm=t=>+t.slice(0,2)*60+ +t.slice(3),mm=n=>String(Math.floor(n/60)).padStart(2,0)+':'+String(n%60).padStart(2,0),h=m=>Math.round(m/6)/10,uid=()=>Math.random().toString(36).slice(2,9),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T={new:'جديد',old:'قديم',rev:'مراجعة',ext:'حل إضافي',rest:'راحة أو نوم',oth:'أخرى'},ST=['سمعت الشرح','ذاكرت من الكتاب','حليت','صححت'],IV=[1,3,7,21,45],DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],SD=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+const SB=[['عربي',2],['إنجليزي',2],['رياضيات',4],['فيزياء',3],['كيمياء',3]],WO=[[1,'أهمية قليلة'],[2,'متوسطة'],[3,'عالية'],[4,'عالية جدا']],nrm=s=>String(s).replace(/[إأآ]/g,'ا').trim();
+const DF={hrs:6,min:3,away:5,sl:'23:00',wk:'07:00',exam:''};
+let S={subs:[],les:[],tasks:[],fix:[],sug:[],proj:[],set:{}},tab='today',t0='',eid=null,pdt=null,pv=null,pvp=null;
+const norm=x=>{x=x&&typeof x=='object'?x:{};['subs','les','tasks','fix','sug','proj'].forEach(k=>{if(!Array.isArray(x[k]))x[k]=[]});x.set=Object.assign({},DF,x.set);if(!x.set.ov||typeof x.set.ov!='object'||Array.isArray(x.set.ov))x.set.ov={};return x};
+try{const x=localStorage.getItem('mz1');if(x)S=JSON.parse(x)}catch(e){}
+S=norm(S);
+const save=(b=1)=>{if(b)S.cts=Date.now();try{localStorage.setItem('mz1',JSON.stringify(S))}catch(e){}if(b)cloudPush()},L=id=>S.les.find(l=>l.id==id),sub=id=>S.subs.find(s=>s.id==id)||{name:'بدون مادة'},msg=m=>{const e=$('#t');e.textContent=m;e.style.display='block';clearTimeout(msg.h);msg.h=setTimeout(()=>e.style.display='none',5000)};
+const sp=(...a)=>a.filter(Boolean).map(x=>`<span>${x}</span>`).join(''),cmp=(a,b)=>(a.date+(a.time||'99'))<(b.date+(b.time||'99'))?-1:1,opt=(a,s)=>a.map(x=>`<option value="${x[0]}"${x[0]==s?' selected':''}>${E(x[1])}</option>`).join('');
+const mk=o=>{const t=Object.assign({id:uid(),done:0,dur:30,type:'oth'},o);S.tasks.push(t);return t};
+
+/* ===== توقيت القاهرة (24 ساعة) ===== */
+let FMT=null;try{FMT=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})}catch(e){}
+let _c=null,_t=0;
+const cai=()=>{const n=Date.now();if(_c&&n-_t<1000)return _c;let r;try{const p={};FMT.formatToParts(new Date(n)).forEach(x=>p[x.type]=x.value);r={d:p.year+'-'+p.month+'-'+p.day,m:(+p.hour%24)*60+ +p.minute}}catch(e){const z=new Date(n);r={d:ds(z),m:z.getHours()*60+z.getMinutes()}}_c=r;_t=n;return r};
+/* النوم: ممكن بعد منتصف الليل (الرقم بالدقايق يتعدى 1440). لكل يوم تعديل اختياري */
+const wkM=()=>tm(S.set.wk),defSl=()=>{const b=tm(S.set.sl);return b<=wkM()?b+1440:b},sl2=s=>{const m=tm(s);return m<=wkM()?m+1440:m};
+const sleepM=d=>{const o=S.set.ov[d];return o!=null?o:defSl()},capD=d=>S.set.hrs*60+Math.max(0,sleepM(d)-defSl());
+const fn=n=>n>=1440?mm(n-1440)+'🌙':mm(n),fm=t=>t?fn(tm(t)):'',dl=d=>DN[pd(d).getDay()]+' '+d;
+/* لو لسه صاحي بعد 12 بالليل قبل ميعاد نومك المعدّل، يعتبر لسه في نفس اليوم */
+const clk=()=>{const c=cai();if(c.m<wkM()){const p=add(c.d,-1);if(c.m+1440<sleepM(p))return{d:p,m:c.m+1440}}return c},nowM=()=>clk().m;
+/* خانة وقت بنظام 24 ساعة. nt=true يضيف ساعات ما بعد 12 بالليل (🌙) */
+const tp=(id,val,nt)=>{const a=val?val.slice(0,2):'',b=val?val.slice(3):'';let H='<option value="">--</option>';for(let i=0;i<(nt?30:24);i++){const k=String(i).padStart(2,0);H+=`<option value="${k}"${a==k?' selected':''}>${String(i%24).padStart(2,0)}${i>=24?'🌙':''}</option>`}
+const ms=[];for(let i=0;i<60;i+=5)ms.push(String(i).padStart(2,0));if(b&&!ms.includes(b)){ms.push(b);ms.sort()}
+return`<span class="tp" id="${id}" dir="ltr"><select class="th" aria-label="الساعة">${H}</select><b>:</b><select class="tn" aria-label="الدقيقة">${ms.map(x=>`<option${x==b||(!b&&x=='00')?' selected':''}>${x}</option>`).join('')}</select></span>`};
+const stp=(id,x)=>{const e=$('#'+id);if(!e||!x)return;const[a,b]=x.split(':'),M=e.querySelector('.tn');e.querySelector('.th').value=a;if(![...M.options].some(o=>o.value==b))M.add(new Option(b,b));M.value=b};
+const nowM0=()=>nowM();
+if(!S.sd){if(!S.subs.length)SB.forEach(([n,w])=>S.subs.push({id:uid(),name:n,w}));S.sd=1}
+t0=clk().d;pdt=t0;
+
+/* ===== الوقت الفعلي المتاح ===== */
+function iv(d){const e=[];S.fix.filter(f=>f.days.includes(pd(d).getDay())).forEach(f=>e.push([tm(f.from),tm(f.to)]));S.tasks.filter(t=>!t.done&&t.date==d&&t.time&&t.type=='rest').forEach(t=>e.push([tm(t.time),tm(t.time)+t.dur]));return e}
+function avail(d){let a=wkM();const b=sleepM(d);if(d==t0)a=Math.max(a,nowM());if(b<=a)return 0;let u=0,c=a;iv(d).map(x=>[Math.max(x[0],a),Math.min(x[1],b)]).filter(x=>x[1]>x[0]).sort((p,q)=>p[0]-q[0]).forEach(x=>{if(x[1]>c){u+=x[1]-Math.max(x[0],c);c=x[1]}});return b-a-u}
+function load(d){const r={all:0,rev:0};S.tasks.forEach(t=>{if(!t.done&&t.date==d&&t.type!='rest'){r.all+=t.dur;if(t.type=='rev')r.rev+=t.dur}});return r}
+/* أقرب يوم فيه مساحة (للاقتراح فقط). strict: لو مفيش مكان يرجع null */
+/* ===== مواعيد التسليم النهائية: الحد الأقصى = قبل الموعد. من غير ساعة معناه لازم يخلص قبل ما اليوده يبدأ ===== */
+const cutM=(o,d)=>o&&o.due?Math.round((pd(o.due)-pd(d))/D)*1440+(o.dtm?tm(o.dtm):0):1e9,lastD=o=>o.dtm?o.due:add(o.due,-1),dk=o=>o.due+(o.dtm||'00:00'),dtx=o=>o.due+(o.dtm?' '+o.dtm:''),dpast=(d,z)=>!!d&&cutM({due:d,dtm:z},t0)<=nowM();
+const dayA=(o,x)=>{let a=Math.min(capD(x),avail(x));if(o.dtm&&x==o.due)a=Math.min(a,Math.max(0,cutM(o,x)-wkM()));return a};
+function availTo(o){let a=0;const L2=add(t0,366),e=lastD(o);for(let x=t0;x<=e&&x<=L2;x=add(x,1))a+=dayA(o,x);return a}
+function eta(o,m){let a=0;const L2=add(t0,366),e=lastD(o);for(let x=t0;x<=e&&x<=L2;x=add(x,1)){a+=dayA(o,x);if(a>=m)return x}return null}
+function dueItems(){const a=[];S.tasks.forEach(t=>{if(!t.done&&t.due&&t.type!='rest'&&!t.pj)a.push({n:t.title,o:t,need:t.dur})});S.proj.forEach(p=>{if(!p.due)return;const r=p.steps.filter(s=>!pdone(s));if(r.length)a.push({n:p.name,o:p,need:r.reduce((x,s)=>x+s.min,0),p:1})});return a.sort((x,y)=>dk(x.o)<dk(y.o)?-1:dk(x.o)>dk(y.o)?1:0)}
+function dueEval(){let cum=0;return dueItems().map(x=>{cum+=x.need;const ps=dpast(x.o.due,x.o.dtm),av=ps?0:availTo(x.o),e=ps?null:eta(x.o,cum);return{...x,cum,av,e,ps,st:ps||cum>av?3:cum>av*.8?2:1}})}
+function fit(d,dur,rev,strict,o){const ex=S.set.exam,s=d<t0?t0:d;let lim=ex?add(ex,-1):add(s,60);if(add(s,60)<lim)lim=add(s,60);const ld=o&&o.due?lastD(o):null;if(ld&&ld<lim)lim=ld;if(s>lim)return strict?null:(lim<t0?t0:lim);let b=s,bp=1e9;for(let x=s;x<=lim;x=add(x,1)){const cap=capD(x),l=load(x),a=o&&o.due?dayA(o,x):Math.min(cap,avail(x));if(l.all+dur<=a&&(!rev||l.rev+dur<=cap*.4))return x;const p=(l.all+dur)/Math.max(a,1);if(p<bp){bp=p;b=x}}return strict?null:b}
+
+function bal(){const f=add(t0,-13),m={};let tot=0;S.tasks.forEach(t=>{const d=t.dn||t.date;if(t.done&&t.sub&&d>=f){m[t.sub]=(m[t.sub]||0)+t.dur;tot+=t.dur}});const ws=S.subs.reduce((a,s)=>a+s.w,0)||1;
+return S.subs.map(s=>{let last=null;const up=d=>{if(d&&(!last||d>last))last=d};S.tasks.forEach(t=>t.done&&t.sub==s.id&&up(t.dn||t.date));S.les.forEach(l=>l.sub==s.id&&up(l.dd));return{s,tg:s.w/ws*100,ac:tot?(m[s.id]||0)/tot*100:0,tot,gap:last?Math.round((pd(t0)-pd(last))/D):null}})}
+
+/* ===== فحص منطق الدرس لمهمة واحدة ===== */
+function blk(t){const l=t.les&&L(t.les);if(!l)return'';
+if(t.type=='rev'||t.type=='ext'){const n=t.type=='rev'?'مراجعة':'حل إضافي';if(!l.done)return`${n} "${l.title}" لدرس لسه ما خلصش`;if(t.type=='rev'?t.date<=l.dd:t.date<l.dd)return`${n} "${l.title}" قبل ${t.type=='rev'?'يوم إنهاء الدرس أو في نفسه':'ما الدرس يخلص'}`}
+if(t.type=='new'||t.type=='old'){if(t.type!=l.k)return`مهمة "${T[t.type]}" على درس ${l.k=='old'?'قديم':'جديد'}: "${l.title}"`;if(!l.done){const ls=S.les.filter(x=>x.sub==l.sub&&x.k==l.k),p=ls[ls.indexOf(l)-1];if(p&&!p.done&&!S.tasks.some(x=>x.les==p.id&&(x.type=='new'||x.type=='old')&&(x.date<t.date||x.date==t.date&&x.time&&t.time&&x.time<t.time)))return`"${t.title}" قبل ما الدرس السابق "${p.title}" يتجدول أو يخلص`}}
+return''}
+
+function W(){const w=[],nm=nowM(),open=S.tasks.filter(t=>!t.done),wk=wkM(),ld={},ev={},rv={},cn={},bt={},ex=S.set.exam;let od0=0;
+if(S.set.hrs*60>defSl()-wk)w.push(`ساعات المذاكرة (${S.set.hrs}) أكتر من الوقت بين الاستيقاظ والنوم`);
+open.forEach(t=>{const a=t.time?tm(t.time):null,e=a==null?null:a+t.dur,rs=t.type=='rest';
+if(!rs&&(t.date<t0||t.date==t0&&e!=null&&e<nm))w.push(`متأخرة: "${t.title}" (${t.date})`);
+if(!rs&&t.date<t0)od0+=t.dur;
+if(a!=null&&!rs&&(a<wk||e>sleepM(t.date)))w.push(`"${t.title}" واقعة في وقت النوم أو قبل الاستيقاظ`);
+const b=blk(t);if(b)w.push(b);
+if(t.les&&(t.type=='new'||t.type=='old'))cn[t.les]=(cn[t.les]||0)+1;
+if(t.date>=t0&&!rs){ld[t.date]=(ld[t.date]||0)+t.dur;if(t.type=='rev')rv[t.date]=(rv[t.date]||0)+t.dur;if(ex&&t.date>=ex)w.push(`"${t.title}" في يوم الامتحان أو بعده`);if(a!=null)(bt[t.date]=bt[t.date]||[]).push([a,e])}
+if(t.date>=t0&&a!=null)(ev[t.date]=ev[t.date]||[]).push({n:t.title,a,b:e,t:1})});
+for(const d in ld){const a=avail(d),cp=capD(d);if(ld[d]>a)w.push(`يوم ${d}: المطلوب ${h(ld[d])} ساعة والوقت المتاح فعلا ${h(a)} (بعد النوم والمواعيد)`);else if(ld[d]>cp)w.push(`يوم ${d} فيه ${h(ld[d])} ساعة وانت حددت ${h(cp)}`)}
+if(od0&&(ld[t0]||0)+od0>avail(t0))w.push(`المتأخر (${h(od0)} س) مع مهام النهارده أكتر من الوقت الباقي النهارده، وزّع المتأخر على الأيام الجاية`);
+for(const d in ev){S.fix.filter(f=>f.days.includes(pd(d).getDay())).forEach(f=>ev[d].push({n:f.title,a:tm(f.from),b:tm(f.to)}));const x=ev[d];for(let i=0;i<x.length;i++)for(let j=i+1;j<x.length;j++)if((x[i].t||x[j].t)&&x[i].a<x[j].b&&x[j].a<x[i].b)w.push(`تعارض يوم ${d}: "${x[i].n}" مع "${x[j].n}"`)}
+const seen={};S.tasks.forEach(t=>{if(t.type=='rev'&&t.les){const k=t.les+t.rk+t.date;if(seen[k])w.push(`مراجعة مكررة لنفس الدرس يوم ${t.date}`);seen[k]=1}});
+const rs2={};open.forEach(t=>{if(t.type=='rev'&&t.les&&t.date>=t0){const k=t.les+t.date;(rs2[k]=rs2[k]||new Set()).add(t.rk)}});for(const k in rs2)if(rs2[k].size>1){const l=L(k.slice(0,-10));w.push(`مراجعة شرح ومراجعة حل لنفس الدرس "${l?l.title:''}" في نفس اليوم (${k.slice(-10)})، الأحسن تفصل بينهم يوم`)}
+const nl=S.les.some(l=>l.k=='new'&&!l.done),bd={};open.forEach(t=>{if(t.date>=t0&&t.type!='rest'){const o=bd[t.date]=bd[t.date]||{x:0,n:0};if(t.type=='ext')o.x++;if(t.type=='new'||t.type=='old')o.n++}});for(const d in bd)if(bd[d].x&&!bd[d].n&&nl)w.push(`يوم ${d} فيه حل إضافي من غير مذاكرة جديد أو قديم، والجديد لسه فيه دروس ما خلصتش (كده التراكم بيزيد)`);
+for(const d in S.set.ov){if(d<t0)continue;const sm=1440+wk-S.set.ov[d];if(sm<360)w.push(`سهر يوم ${d}: هتنام ${h(sm)} ساعة بس، التركيز والحفظ هيقلّوا`)}
+const sd=Object.keys(S.set.ov).filter(d=>d>=add(t0,-1)&&1440+wk-S.set.ov[d]<420).sort();for(let i=0;i<sd.length-1;i++)if(add(sd[i],1)==sd[i+1]){w.push('سهر يومين ورا بعض، عوّض نومك عشان ما تتعبش');break}
+bal().forEach(b=>{if(b.s.w<=0)return;const un=S.les.some(l=>l.sub==b.s.id&&!l.done);if(b.gap===null?un:b.gap>S.set.away)w.push(b.gap===null?`${b.s.name}: لسه ما بدأتش فيها`:`${b.s.name}: مختفية بقالها ${b.gap} يوم`)});
+for(const id in cn)if(cn[id]>1)w.push(`الدرس "${(L(id)||{}).title}" متجدول ${cn[id]} مرات`);
+for(const d in rv)if(rv[d]>capD(d)*.4)w.push(`مراجعات كتير يوم ${d} (أكتر من 40% من وقتك)`);
+for(const d in bt){const x=bt[d].sort((a,b)=>a[0]-b[0]);let s=x[0][0],e=x[0][1];x.slice(1).concat([[9999,9999]]).forEach(y=>{if(y[0]-e<10)e=Math.max(e,y[1]);else{if(e-s>180)w.push(`يوم ${d} فيه أكتر من 3 ساعات مذاكرة متواصلة من غير راحة`);s=y[0];e=y[1]}})}
+const rk0=risk();if(rk0&&rk0.lv==2&&rk0.days>0)w.push(rk0.cp?'الوقت المتاح قبل الامتحان مش كفاية لدروسك المتبقية':'سرعة إنجاز الدروس أقل من المطلوب للحاق قبل الامتحان');
+const st=S.sug.filter(g=>g.date<t0).length;if(st)w.push(`${st} مراجعة مقترحة فات ميعادها ولسه مستنية قرارك`);
+const f7=add(t0,-6);let nw=0,od=0;S.tasks.forEach(t=>{if(t.done&&(t.dn||t.date)>=f7){if(t.type=='new')nw+=t.dur;if(t.type=='old')od+=t.dur}});if(nw+od>=180&&nw/(nw+od)<.5&&S.les.some(l=>l.k=='new'&&!l.done))w.push('الجديد أقل من نصف إنجازك آخر 7 أيام، والتراكم ممكن يزيد (اقتراح: حوالي 70% جديد)');
+S.tasks.forEach(t=>{if(t.done&&t.les&&(t.type=='new'||t.type=='old')&&(t.dn||t.date)>=add(t0,-2)){const l=L(t.les);if(l&&!l.done)w.push(`مهمة "${t.title}" خلصت لكن خطوات الدرس لسه ما اتحدّثتش (تبويب المواد)`)}});
+if(S.subs.length&&(!S.bk||(pd(t0)-pd(S.bk))/D>3))w.push(S.bk?'عدّى أكتر من 3 أيام من غير نسخة احتياطية':'لسه ما عملتش نسخة احتياطية');
+open.forEach(t=>{if(!t.due||t.type=='rest'||t.date<t0)return;const bad=t.time?tm(t.time)+t.dur>cutM(t,t.date):t.date>lastD(t)||cutM(t,t.date)-wkM()<t.dur;if(bad)w.push(`"${t.title}" متجدولة ${t.date}${t.time?' '+fm(t.time):''} وده بعد موعد تسليمها (${dtx(t)})`)});
+dueEval().forEach(x=>{if(x.ps)w.push(`فات موعد تسليم "${x.n}" (${dtx(x.o)}) ولسه ما خلصش`);else if(x.cum>x.av)w.push(`قبل موعد "${x.n}" (${dtx(x.o)}) المطلوب ${h(x.cum)} ساعة والمتاح فعلا ${h(x.av)} ساعة بس`);else if(x.st==2)w.push(`الوقت قبل موعد "${x.n}" ضيق (${h(x.av)} ساعة متاحة لـ${h(x.cum)} مطلوبة)، ابدأ بدري`)});
+return[...new Set(w)]}
+/* ينفّذ التغيير ويرجّع عدد التنبيهات الجديدة اللي سببها */
+const chk=f=>{const b=W();f();const n=W().filter(x=>!b.includes(x));if(n.length)msg('تنبيه: '+n.slice(0,2).join(' — ')+(n.length>2?` (و${n.length-2} كمان)`:''));return n.length};
+
+const row=t=>`<div class="r ${t.done?'dn':''}"><button class="ck" data-a="tg" data-i="${t.id}" aria-label="تم">${t.done?'✓':''}</button><div class="g"><b>${E(t.title)}</b><small>${sp(T[t.type],t.sub&&E(sub(t.sub).name),fm(t.time),t.dur+' د',t.date<t0&&!t.done&&t.date,t.due&&!t.done&&'⏰ '+dtx(t))}</small></div>${t.done?'':`<button data-a="ed" data-i="${t.id}" aria-label="تعديل">✎</button>`}<button data-a="pp" data-i="${t.id}">أجّل يوم</button><button data-a="dt" data-i="${t.id}" aria-label="حذف">×</button></div>`;
+
+/* ===== مخاطر الوقت ===== */
+function risk(){const ex=S.set.exam;if(!ex)return null;const days=Math.round((pd(ex)-pd(t0))/D),rem=S.les.filter(l=>!l.done),f=add(t0,-6),pace=S.les.filter(l=>l.dd&&l.dd>=f).length/7,ro=rem.filter(l=>l.k=='old').length,dt=S.tasks.filter(t=>t.done&&t.les&&(t.type=='new'||t.type=='old')),lm=dt.length>=3?Math.round(dt.reduce((a,t)=>a+t.dur,0)/dt.length):45;
+if(days<=0)return{lv:2,days,rem:rem.length,ro,pace,need:0,lm,hn:0,ha:0,cp:0};
+const us=days*.8,need=rem.length/Math.max(1,us),hn=rem.length*lm/60,ha=us*S.set.hrs*.6,cp=hn>ha;
+const lv=(!rem.length||(!cp&&pace>=need))?0:cp?2:(pace?(need/pace<=1.3?1:2):1);
+return{lv,days,rem:rem.length,ro,need,pace,lm,hn,ha,cp,eta:pace?Math.ceil(rem.length/pace):null}}
+function rk(){const r=risk();if(!r)return`<section><h2>مخاطر الوقت</h2><p>حدد تاريخ الامتحان من تبويب المتابعة (الإعدادات) عشان الموقع يحسب هل ماشي صح.</p></section>`;if(r.days<=0)return`<section><h2>مخاطر الوقت: خطر</h2><p>تاريخ الامتحان جه أو فات. حدّثه من الإعدادات.</p></section>`;
+return`<section><h2>مخاطر الوقت: ${['ماشي صح','انتبه','خطر'][r.lv]}</h2><p>فاضل ${r.days} يوم و${r.rem} درس (${r.ro} قديم). محتاج حوالي ${r.need.toFixed(1)} درس في اليوم، وسرعتك آخر أسبوع ${r.pace.toFixed(1)}.${r.eta?` بالسرعة دي هتخلص بعد ${r.eta} يوم${r.eta>r.days*.8?'، وده أكتر من المتاح قبل المراجعة النهائية':''}.`:' لسه مفيش سرعة محسوبة.'}</p><p>دروسك محتاجة حوالي ${Math.round(r.hn)} ساعة (على أساس ${r.lm} د للدرس) والمتاح لها تقريبا ${Math.round(r.ha)} ساعة${r.cp?'، وده مش كفاية: راجع ساعاتك أو أولوياتك.':'، وده يكفي.'}</p><small>الحساب على الدروس اللي دخلتها. محتفظ بـ20% من الوقت للمراجعة النهائية، و40% من باقي الوقت للمراجعات والراحة.</small></section>`}
+
+/* ===== أول وقت فاضي ===== */
+function slot(d,dur,cut,from){const ev=[];S.tasks.filter(t=>t.date==d&&t.time).forEach(t=>ev.push([tm(t.time),tm(t.time)+t.dur]));S.fix.filter(f=>f.days.includes(pd(d).getDay())).forEach(f=>ev.push([tm(f.from),tm(f.to)]));ev.sort((a,b)=>a[0]-b[0]);let c=wkM();const e=Math.min(sleepM(d),cut==null?1e9:cut);if(d==t0)c=Math.max(c,Math.ceil(nowM()/5)*5);if(from)c=Math.max(c,Math.ceil(from/5)*5);
+for(const[a,b]of ev){if(a-c>=dur+10)break;c=Math.max(c,b+10)}return c+dur<=e?mm(c):''}
+
+/* ===== أولويات ===== */
+const pri=t=>{const s=S.subs.find(x=>x.id==t.sub),r=[];let p=(s?s.w:1)*5;if(t.date<t0){p+=40+Math.min(30,(pd(t0)-pd(t.date))/D*5);r.push('متأخرة')}if(t.type=='new'){p+=30;r.push('جديد وبيتراكم لو اتأجل')}else if(t.type=='rev'){p+=25;r.push('مراجعة في ميعادها')}else if(t.type=='old'){p+=20;r.push('من القديم')}else if(t.type=='ext')p+=10;
+if(t.time&&t.date==t0){const a=tm(t.time)-nowM();if(a>=-t.dur&&a<=60){p+=25;r.push(a>0?'ميعادها بعد أقل من ساعة':'ميعادها دلوقتي')}}
+if(t.due&&!t.done){const hl=(cutM(t,t0)-nowM())/60;if(hl<=0){p+=60;r.push('فات موعد تسليمها')}else if(hl<=48){p+=50;r.push('موعد تسليمها خلال يومين')}else if(hl<=120){p+=30;r.push('موعد تسليمها قرب')}else if(hl<=240)p+=15}
+if(s&&s.w>=3)r.push('مادة مهمة عندك');return{p,r}};
+const nxt=()=>{const c=S.tasks.filter(t=>!t.done&&t.date<=t0&&t.type!='rest'&&!blk(t)).map(t=>({t,...pri(t)})).sort((a,b)=>b.p-a.p)[0];return c?`<section><h2>ابدأ بـ</h2><b>${E(c.t.title)}</b><p>${c.r.join('، ')||'مهمة النهارده'}. ترتيب مقترح فقط.</p></section>`:''};
+
+/* ===== مقترح اليوم (دروس تضيفها) ===== */
+const lm0=()=>{const dt=S.tasks.filter(t=>t.done&&t.les&&(t.type=='new'||t.type=='old'));return dt.length>=3?Math.max(15,Math.round(dt.reduce((a,t)=>a+t.dur,0)/dt.length/5)*5):45};
+function plan(){const cap=capD(t0),D0=lm0(),all=S.tasks.filter(t=>t.date==t0&&t.type!='rest'),op0=all.filter(t=>!t.done).reduce((a,t)=>a+t.dur,0),left=Math.min(cap-all.reduce((a,t)=>a+t.dur,0),avail(t0)-op0);if(left<D0)return[];
+const b=bal(),op=S.tasks.filter(t=>!t.done&&t.les&&t.type!='rev'&&t.type!='ext'),sc=id=>op.find(t=>t.les==id),o={new:[],old:[]},r=[];
+S.subs.forEach(s=>{if(s.w<=0)return;const g=(b.find(x=>x.s.id==s.id)||{}).gap;['new','old'].forEach(k=>{const ls=S.les.filter(l=>l.sub==s.id&&l.k==k),i=ls.findIndex(l=>!l.done&&!sc(l.id));if(i<0||ls.slice(0,i).some(l=>!l.done&&!(sc(l.id)&&sc(l.id).date<=t0)))return;o[k].push({l:ls[i],k,sc:s.w*10+Math.min(30,(g??10)*3)})})});
+const tk=(k,bd)=>{o[k].sort((a,c)=>c.sc-a.sc).forEach(x=>{if(bd>=D0){r.push(x);bd-=D0}});return bd};const bn=tk('new',o.old.length?left*.7:left);tk('old',left*.3+bn);return r}
+const pln=()=>{const p=plan(),D0=lm0();return p.length?`<section><h2>مقترح لليوم</h2>${p.map(x=>`<div class="r"><div class="g"><b>${E(x.l.title)}</b><small>${sp(E(sub(x.l.sub).name),x.k=='new'?'جديد':'قديم',D0+' د')}</small></div><button class="p" data-a="pa" data-i="${x.l.id}|${x.k}">أضف</button></div>`).join('')}<div class="f"><button data-a="pall">أضف الكل</button></div><small>اقتراح فقط: حوالي 70% جديد و30% قديم من الوقت الفاضي فعلا، والمادة الأهم أو الغايبة الأول، بوقت فاضي مناسب. المدة على قد متوسط دروسك.</small></section>`:''};
+
+/* ===== المخطط الذكي ليوم كامل (اقتراح تطبّقه انت) ===== */
+/* بيرتّب المهام اللي في اليوم: الجديد وانت لسه فايق، المراجعات الأخف في الآخر، تبديل المواد، ترتيب الدروس جوه المادة، راحة بعد ~90 د، وبيحترم النوم والمواعيد الثابتة وساعاتك */
+function mkPlan(d,all){const sl=sleepM(d);let s=wkM();if(d==t0)s=Math.max(s,Math.ceil(nowM()/5)*5);
+const op=S.tasks.filter(t=>!t.done&&t.type!='rest'&&(t.date==d||d==t0&&t.date<t0)),pin=op.filter(t=>!all&&t.time&&t.date==d),fr=op.filter(t=>!pin.includes(t));
+const busy=iv(d).concat(pin.map(t=>[tm(t.time),tm(t.time)+t.dur])).sort((a,b)=>a[0]-b[0]);
+const used=S.tasks.filter(t=>t.date==d&&t.type!='rest'&&(t.done||pin.includes(t))).reduce((a,t)=>a+t.dur,0),capL=capD(d)-used;
+const rest=[...fr],out=[],G=10,ix=t=>t.les?S.les.findIndex(l=>l.id==t.les):1e6,ln=t=>t.les&&(t.type=='new'||t.type=='old');
+const ready=t=>{if(!t.les)return true;if(ln(t))return!rest.some(x=>x!==t&&ln(x)&&x.sub==t.sub&&x.type==t.type&&ix(x)<ix(t));return!rest.some(x=>x!==t&&ln(x)&&x.les==t.les)};
+let c=s,run=0,pl=0,lt=null;
+for(let g=0;rest.length&&c<sl&&g<400;g++){
+const nb=busy.filter(b=>b[1]>c)[0];if(nb&&nb[0]<=c){c=nb[1]+G;run=0;continue}
+const room=(nb?Math.min(nb[0]-G,sl):sl)-c,cand=rest.filter(t=>t.dur<=room&&t.dur<=capL-pl&&c+t.dur<=cutM(t,d)&&ready(t));
+if(!cand.length){if(nb){c=nb[1]+G;run=0;continue}break}
+const e=c-s<180;let best=null,bs=-1e9;
+cand.forEach(t=>{let p=pri(t).p+({new:e?30:10,old:e?15:10,ext:e?0:10,rev:e?5:20,oth:e?-10:0}[t.type]||0);if(lt&&t.sub&&lt.sub==t.sub)p-=25;if(p>bs){bs=p;best=t}});
+const why=pri(best).r.slice();if(e&&best.type=='new')why.unshift('جديد في أول اليوم وانت لسه فايق');else if(!e&&best.type=='rev')why.unshift('مراجعة أخف، مناسبة لآخر اليوم');if(lt&&best.sub&&lt.sub!=best.sub)why.push('تغيير المادة بيريّح الدماغ');
+out.push({t:best,a:c,w:why.slice(0,2)});c+=best.dur;run+=best.dur;pl+=best.dur;lt=best;rest.splice(rest.indexOf(best),1);
+if(run>=90){c+=20;run=0}else c+=G}
+return{d,rows:out,left:rest,all}}
+function dist(list,base){const ix=t=>t.les?S.les.findIndex(l=>l.id==t.les):1e6,od=[...list].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:ix(a)-ix(b)||pri(b).p-pri(a).p),last={};let n=0,u=0;
+od.forEach(t=>{const l=t.les&&L(t.les),key=l&&(t.type=='new'||t.type=='old')?l.sub+l.k:null,from=key&&last[key]>base?last[key]:base,d=fit(from,t.dur,t.type=='rev',1,t);if(!d){u++;return}t.date=d;t.time='';if(key)last[key]=d;n++});return{n,u}}
+
+/* ===== طريق اليوم: خط زمني بنظام 24 ساعة ===== */
+function route(d,pr){const wk=wkM(),sl=sleepM(d),nm=nowM(),ids=new Set((pr||[]).map(r=>r.t.id)),ev=[],nt=[];
+S.fix.filter(f=>f.days.includes(pd(d).getDay())).forEach(f=>ev.push({a:tm(f.from),b:tm(f.to),n:f.title,k:'fx'}));
+S.tasks.filter(t=>t.date==d&&!ids.has(t.id)).forEach(t=>{if(t.time)ev.push({a:tm(t.time),b:tm(t.time)+t.dur,n:t.title,k:t.type=='rest'?'rs':t.done?'dd':'t',t});else if(!t.done&&t.type!='rest')nt.push(t)});
+(pr||[]).forEach(r=>ev.push({a:r.a,b:r.a+r.t.dur,n:r.t.title,k:'t pv',t:r.t,w:r.w}));
+if(d==t0&&nm>=wk&&nm<=sl)ev.push({a:nm,b:nm,n:'دلوقتي '+mm(cai().m),k:'now'});
+ev.sort((x,y)=>x.a-y.a||x.b-y.b);
+const gp=n=>`<div class="ev gp"><div class="tc"></div><div class="bx">راحة أو وقت فاضي ${n} د</div></div>`;let end=wk,o='';
+ev.forEach(e=>{const g0=d==t0?Math.max(end,nm):end;if(e.k!='now'&&e.a-g0>=15)o+=gp(e.a-g0);
+o+=`<div class="ev ${e.k}${e.k!='now'&&e.a<end?' cf':''}"><div class="tc"><b>${fn(e.a)}</b>${e.b>e.a?`<small>${fn(e.b)}</small>`:''}</div><div class="bx"><span>${E(e.n)}</span>${e.t?`<small>${sp(T[e.t.type],e.t.sub&&E(sub(e.t.sub).name),e.t.dur+' د')}</small>`:''}${e.w&&e.w.length?`<small>${E(e.w.join('، '))}</small>`:''}</div></div>`;if(e.k!='now')end=Math.max(end,e.b)});
+const g1=sl-(d==t0?Math.max(end,nm):end);if(g1>=15)o+=gp(g1);
+o+=`<div class="ev nt"><div class="tc"><b>${fn(sl)}</b></div><div class="bx">النوم</div></div>`;
+return`<div class="tl">${o}</div>${nt.length?`<p><small>من غير ميعاد: ${nt.map(t=>E(t.title)+' ('+t.dur+' د)').join('، ')}</small></p>`:''}`}
+
+/* ===== واجهة التخطيط ===== */
+function vPlanner(){const d=pdt,ov=S.set.ov[d]!=null,sl=sleepM(d),sm=1440+wkM()-sl,av=Math.min(capD(d),avail(d)),ex=capD(d)-S.set.hrs*60;
+const days=[0,1,2,3,4,5,6].map(k=>{const x=add(t0,k);return`<button class="${x==d?'y':''}" data-a="pd" data-i="${x}">${k?SD[pd(x).getDay()]:'النهارده'}</button>`}).join('');
+return`<section><h2>خطة ${d==t0?'اليوم':'يوم '+dl(d)}</h2><div class="st">${days}</div>
+<p>النوم ${fn(sl)}${ov?' (معدّل لليوم ده)':''}: هتنام ${h(sm)} ساعة${sm<360?' (قليل)':''}. المتاح للمذاكرة ${h(av)} ساعة${ex>0?` (زوّدنا ${h(ex)} س بسبب السهر)`:''}.</p>
+<div class="f"><label>آخر ميعاد نوم ليوم ${SD[pd(d).getDay()]} (24 س)${tp('sv',mm(sl%1440))}</label><button data-a="sv">احفظ</button></div>
+<div class="st"><button data-a="sh" data-i="30">أسهر 30 د زيادة</button><button data-a="sh" data-i="60">أسهر ساعة زيادة</button><button data-a="sh" data-i="-30">أنام أبكر 30 د</button>${ov?'<button data-a="sr">رجّع الافتراضي</button>':''}</div>
+<div class="f"><button class="p" data-a="pl">رتّب اليوم</button><button data-a="pl2">أعد ترتيب الكل</button></div>
+<small>الترتيب اقتراح تشوفه الأول وانت اللي تطبّقه. "رتّب اليوم" بيسيب المهام اللي ليها ميعاد محدد زي ما هي، و"أعد ترتيب الكل" بيشيل المواعيد ويوزّع من جديد. السهر بيزوّد ساعات المذاكرة المتاحة في اليوم ده بس.</small></section>`}
+function vProp(p){const st=p.rows.reduce((a,r)=>a+r.t.dur,0);
+return`<section><h2>الترتيب المقترح ليوم ${dl(p.d)}</h2><p>${p.rows.length} مهمة، ${h(st)} ساعة مذاكرة${p.left.length?`، و${p.left.length} ملقتلهاش مكان`:''}. بيبدأ بالجديد وانت فايق، بيبدّل المواد، ويسيب راحة بعد حوالي 90 دقيقة، والمراجعات الأخف في آخر اليوم.</p>${route(p.d,p.rows)}${p.left.length?`<div class="wn">ملقتلهاش مكان (ساعاتك أو الوقت المتاح خلصوا): ${p.left.map(t=>E(t.title)+' ('+t.dur+' د)').join('، ')}</div>`:''}<div class="f"><button class="p" data-a="pap" data-i="0">طبّق الترتيب</button>${p.left.length?'<button data-a="pap" data-i="1">طبّق وانقل الباقي لأيام فيها مكان</button>':''}<button data-a="pcx">إلغاء</button></div></section>`}
+
+/* ===== حمل الأسبوع ===== */
+const strip=()=>`<section><h2>حمل الأيام الجاية (المتبقي)</h2><div class="wk">${[0,1,2,3,4,5,6].map(k=>{const d=add(t0,k),l=load(d).all,a=Math.min(capD(d),avail(d)),p=a>0?l/a:(l?9:0);return`<div class="${p>1?'ov':''}"><small>${k?SD[pd(d).getDay()]:'اليوم'}</small><div class="bar"><i style="width:${Math.min(100,p*100)}%"></i></div><small>${h(l)} س</small></div>`}).join('')}</div><small>الشريط بيقارن المطلوب بالوقت المتاح فعلا بعد النوم والمواعيد الثابتة. اللون البرتقالي معناه زحمة.</small></section>`;
+
+function vToday(){const tt=S.tasks.filter(t=>t.date==t0||t.date<t0&&!t.done).sort(cmp),pt=S.tasks.filter(t=>t.date==t0&&t.type!='rest'),dn=pt.filter(t=>t.done).length,m=x=>pt.filter(t=>t.type==x).reduce((a,t)=>a+t.dur,0),n=m('new'),o=m('old'),w=W(),od=S.tasks.some(t=>!t.done&&t.date<t0&&t.type!='rest'),rem=pt.filter(t=>!t.done).reduce((a,t)=>a+t.dur,0),av=avail(t0);
+return `<section><h2>${dl(t0)}</h2><p>الساعة دلوقتي ${mm(cai().m)} بتوقيت القاهرة (نظام 24 ساعة). المنجز ${dn} من ${pt.length}. الحد الأدنى اللي حددته ${S.set.min} مهام${dn>=S.set.min?' وتحقق':''}.</p><p>باقي من مهام النهارده ${h(rem)} ساعة، والوقت الفاضي فعلا لحد النوم ${h(av)} ساعة${rem>av?'، يعني مش هتلحقها كلها':''}.</p>${n+o?`<p>جديد ${n} د وقديم ${o} د (${Math.round(n*100/(n+o))}% جديد). ${n/(n+o)<.5?'الجديد قليل، وده بيزوّد التراكم. اقتراح فقط.':''}</p>`:''}</section>`+
+S.tasks.filter(t=>t.pend).map(t=>`<section><b>قيّم مراجعة "${E(t.title)}"</b><div class="f"><button data-a="rt" data-i="${t.id}|e">سهل</button><button data-a="rt" data-i="${t.id}|m">متوسط</button><button data-a="rt" data-i="${t.id}|h">صعب</button></div></section>`).join('')+
+nxt()+vDue()+vPlanner()+(pv?vProp(pv):`<section><h2>طريق ${pdt==t0?'اليوم':'يوم '+dl(pdt)}</h2>${route(pdt)}</section>`)+
+`<section><h2>مهام اليوم</h2>${tt.map(row).join('')||'<p>مفيش مهام. أضف من تبويب المهام.</p>'}</section>`+
+pln()+
+(S.sug.length?`<section><h2>مراجعات مقترحة</h2>${[...S.sug].sort((a,b)=>a.date<b.date?-1:1).slice(0,6).map(s=>{const l=L(s.les)||{},f=fit(s.date<t0?t0:s.date,30,1),mv=s.date>=t0&&f!=s.date;return`<div class="r"><div class="g"><b>${E(l.title)}</b><small>${sp('مراجعة '+s.kind,'المرة '+(s.st+1),s.date<t0&&'فات ميعادها',mv&&'اتنقلت لأقرب يوم فاضي')}</small></div><input type="date" id="sd${s.id}" value="${f}" min="${t0}"><button class="p" data-a="ac" data-i="${s.id}">أضف</button><button data-a="sx" data-i="${s.id}">تجاهل</button></div>`}).join('')}<small>التاريخ المعروض اقتراح، وتقدر تغيّره.</small></section>`:'')+
+(w.length?`<section><h2>تنبيهات (${w.length})</h2>${w.slice(0,8).map(x=>`<div class="wn">${E(x)}</div>`).join('')}${w.length>8?`<small>و${w.length-8} تنبيه تاني</small>`:''}${od?`<div class="f"><button data-a="spread">وزّع المتأخر على الأيام الجاية</button></div>`:''}</section>`:'')+
+strip()+rk()}
+
+function vDue(){const it=dueEval();if(!it.length)return'';const hasT=it.some(x=>!x.p&&!x.ps);
+return`<section><h2>مواعيد التسليم</h2>${it.map(x=>{const n=Math.round((pd(x.o.due)-pd(t0))/D),mg=x.e?Math.round((pd(x.o.due)-pd(x.e))/D):0;return`<div class="r"><div class="g"><b>${E(x.n)}${x.p?' (مشروع)':''}</b><small>${sp('⏰ '+dtx(x.o),x.ps?'فات الموعد':'باقي '+n+' يوم','متبقي '+h(x.need)+' س',['','ماشي صح','ضيق','خطر'][x.st],x.e&&'ممكن تخلص '+dl(x.e)+(mg>0?' (بدري '+mg+' يوم)':''))}</small></div></div>`}).join('')}${hasT?'<div class="f"><button data-a="dq">رتّب المهام ذات الموعد بدري قدر الإمكان</button></div>':''}<small>الحساب على الوقت الفاضي فعلا بعد النوم والمواعيد الثابتة وساعاتك، بالترتيب حسب أقرب موعد. من غير ساعة تسليم معناه لازم يخلص قبل بداية اليوم ده. التنبيه للمستخدم والقرار ليك.</small></section>`}
+function vTasks(){const e=(eid&&S.tasks.find(x=>x.id==eid))||{},les=S.les.map(l=>[l.id,sub(l.sub).name+': '+l.title]),up=S.tasks.filter(t=>t.date>t0).sort(cmp);let g='';
+return `<section><h2>${e.id?'تعديل مهمة':'مهمة جديدة'}</h2><div class="f"><select id="ts"><option value="">المادة</option>${opt(S.subs.map(s=>[s.id,s.name]),e.sub||'')}</select><select id="ty">${opt(Object.entries(T),e.type||'new')}</select></div><div class="f"><input id="ti" placeholder="اسم المهمة" value="${E(e.title||'')}"><select id="tl"><option value="">الدرس (اختياري)</option>${opt(les,e.les||'')}</select></div><div class="f"><select id="tk">${opt([['شرح','لو مراجعة: شرح'],['حل','لو مراجعة: حل']],e.rk||'شرح')}</select><input type="date" id="td" value="${e.date&&e.date>=t0?e.date:t0}" min="${t0}"><label>الميعاد (اختياري، 24 س)${tp('tt',e.time||'',1)}</label><label>المدة بالدقايق<input type="number" id="tu" value="${e.dur||30}" min="5" max="480"></label></div><div class="f"><label>موعد التسليم النهائي (اختياري)<input type="date" id="tdd" value="${e.due||''}" min="${t0}"></label><label>ساعة التسليم (اختياري)${tp('tdt',e.dtm||'')}</label></div><div class="st">${[15,30,45,60,90,120].map(x=>`<button data-a="du" data-i="${x}">${x} د</button>`).join('')}</div><div class="f"><button data-a="fs">أول وقت فاضي</button><button data-a="fd">أنسب يوم</button><button class="p" data-a="at">${e.id?'احفظ التعديل':'أضف المهمة'}</button>${e.id?'<button data-a="xe">إلغاء</button>':''}</div><small>سيب الميعاد فاضي لو عاوز الموقع يرتّب مكانها من "رتّب اليوم" في تبويب اليوم. 🌙 معناها بعد 12 بالليل.</small></section><section><h2>الأيام الجاية</h2>${up.map(t=>(t.date!=g?(g=t.date,`<b>${dl(g)}</b>`):'')+row(t)).join('')||'<p>مفيش مهام جاية.</p>'}</section>`}
+
+function vSubs(){const miss=SB.filter(([n])=>!S.subs.some(s=>nrm(s.name)==nrm(n))).map(x=>x[0]);
+return (miss.length?`<section><button class="p" data-a="sd5">أضف المواد الناقصة: ${miss.join('، ')}</button></section>`:'')+`<section><h2>مادة جديدة</h2><div class="f"><input id="sn" placeholder="اسم المادة"><select id="sw">${opt(WO,2)}</select></div><button class="p" data-a="as">أضف المادة</button></section>`+S.subs.map(s=>{const ls=S.les.filter(l=>l.sub==s.id),pr=k=>{const a=ls.filter(l=>l.k==k),d=a.filter(l=>l.done).length;return`<div>${k=='old'?'القديم':'الجديد'}: ${d} من ${a.length}<div class="bar"><i style="width:${a.length?d*100/a.length:0}%"></i></div></div>`};
+return `<details><summary>${E(s.name)}</summary><div class="f"><label>أهمية المادة (بتأثر على الأولويات والتوازن)<select data-w="${s.id}">${opt(WO,s.w)}</select></label></div>${pr('old')}${pr('new')}${ls.map(l=>`<div class="r"><div class="g"><b>${E(l.title)}</b><small>${sp(l.k=='old'?'قديم':'جديد',l.done&&'خلص')}</small><div class="st">${ST.map((n,k)=>`<button class="${l.s[k]?'y':''}" data-a="sp" data-i="${l.id}|${k}">${n}</button>`).join('')}</div></div><button data-a="dl" data-i="${l.id}" aria-label="حذف">×</button></div>`).join('')}<div class="f"><textarea id="bl${s.id}" rows="3" placeholder="اكتب الدروس، كل درس في سطر"></textarea></div><div class="f"><select id="bk${s.id}">${opt([['old','قديم (متراكم)'],['new','جديد']])}</select><button data-a="al" data-i="${s.id}">أضف الدروس</button><button data-a="ds" data-i="${s.id}">حذف المادة</button></div></details>`}).join('')||''}
+
+function vMore(){const b=bal(),f=add(t0,-6),wd=S.tasks.filter(t=>t.done&&(t.dn||t.date)>=f),wm=k=>wd.filter(t=>t.type==k).reduce((a,t)=>a+t.dur,0),od=S.tasks.filter(t=>!t.done&&t.date<t0&&t.type!='rest').length,c=S.set;
+return rk()+`<section><h2>الأسبوع الأخير</h2><p>منجز ${wd.length} مهمة. جديد ${wm('new')} د، قديم ${wm('old')} د، مراجعة ${wm('rev')} د، حل إضافي ${wm('ext')} د. متأخر ${od}. أرقام فقط.</p></section><section><h2>التوازن بين المواد (آخر 14 يوم)</h2>${b.map(x=>`<div>${E(x.s.name)}: حقها ${Math.round(x.tg)}% واخدة ${Math.round(x.ac)}%${x.tot&&x.ac-x.tg>12?' (أكتر من حقها)':x.tot&&x.tg-x.ac>12?' (أقل من حقها)':''}${x.gap!==null?`، آخر مذاكرة من ${x.gap} يوم`:'، لسه ما ذاكرتش'}<div class="bar"><i style="width:${x.ac}%"></i></div></div>`).join('')||'<p>أضف مواد الأول.</p>'}</section>
+<section><h2>مواعيدي الثابتة</h2>${S.fix.map(f=>`<div class="r"><div class="g"><b>${E(f.title)}</b><small>${sp(f.days.map(d=>DN[d]).join(' '),f.from+' إلى '+f.to)}</small></div><button data-a="xf" data-i="${f.id}">×</button></div>`).join('')}<div class="f"><input id="fn" placeholder="مثلا: مدرسة أو درس رياضة"><label>من${tp('ff','08:00')}</label><label>إلى${tp('fo','14:00')}</label></div><div class="f">${DN.map((d,i)=>`<label><input type="checkbox" class="fd" value="${i}"> ${d}</label>`).join('')}</div><button data-a="af">أضف الموعد</button></section>
+<section><h2>الإعدادات</h2><div class="f"><label>ساعات المذاكرة في اليوم<input type="number" id="c1" value="${c.hrs}" min="1" max="16"></label><label>الحد الأدنى للمهام<input type="number" id="c2" value="${c.min}" min="0" max="30"></label><label>تنبيه اختفاء مادة بعد (أيام)<input type="number" id="c3" value="${c.away}" min="2" max="30"></label></div><div class="f"><label>النوم الافتراضي (24 س، لو بعد 12 اكتبه عادي زي 01:00)${tp('c4',c.sl)}</label><label>الاستيقاظ (24 س)${tp('c5',c.wk)}</label><label>تاريخ الامتحان<input type="date" id="c6" value="${c.exam||''}"></label></div><button class="p" data-a="ss">احفظ</button><small>كل الأوقات بنظام 24 ساعة وبتوقيت القاهرة. تعديل النوم ليوم معيّن من تبويب اليوم (خطة اليوم).</small></section>
+${cloudUI()}
+<section><h2>نسخة احتياطية</h2><textarea id="bk" rows="3" style="width:100%"></textarea><div class="f"><button data-a="ex">صدّر</button><button data-a="im">استورد</button></div></section>`}
+
+const R={today:vToday,tasks:vTasks,proj:vProj,subs:vSubs,more:vMore},NV={today:'اليوم',tasks:'المهام',proj:'المشاريع',subs:'المواد',more:'المتابعة'};
+function render(){t0=clk().d;if(!pdt||pdt<t0||pdt>add(t0,6))pdt=t0;if(eid&&!S.tasks.some(x=>x.id==eid))eid=null;$('#v').innerHTML=R[tab]();$('#n').innerHTML=Object.entries(NV).map(([k,n])=>`<button class="${k==tab?'on':''}" data-a="go" data-i="${k}">${n}</button>`).join('')}
+
+/* تعديل ميعاد النوم ليوم معيّن */
+function setSl(d,m){const wk=wkM();if(m<=wk+120||m>wk+1440-180)return msg('ميعاد النوم ده مش منطقي (نومك هيبقى أقل من 3 ساعات)');
+const c=chk(()=>{if(m==defSl())delete S.set.ov[d];else S.set.ov[d]=m;Object.keys(S.set.ov).forEach(k=>{if(k<add(t0,-3))delete S.set.ov[k]})});if(!c)msg('النوم ليوم '+dl(d)+' بقى '+fn(m))}
+
+const A={go:i=>{tab=i;eid=null},
+tg:i=>{const t=S.tasks.find(x=>x.id==i);if(!t)return;if(t.pj&&!t.done){const p=pj(t.pj),k=p?p.steps.findIndex(s=>s.tid==t.id):-1,b=k>0&&p.steps.slice(0,k).find(s=>!pdone(s));if(b)return msg('كمّل «'+b.n+'» الأول عشان ترتيب المشروع يفضل صح')}t.done=t.done?0:1;t.dn=t.done?t0:null;t.pend=t.done&&!t.rated&&t.type=='rev'&&t.les&&t.st!=null&&L(t.les)?1:0;if(t.done&&t.due){const g=Math.round((pd(t.due)-pd(t0))/D);if(g>=1)msg('خلصتها قبل موعد التسليم بـ '+g+' يوم 👏')}},
+pp:i=>{const t=S.tasks.find(x=>x.id==i);if(!t)return;chk(()=>{t.date=add(t.date>t0?t.date:t0,1)})},
+dt:i=>{const q=S.tasks.find(x=>x.id==i);if(q&&q.pj&&q.done){const pp=pj(q.pj),st=pp&&pp.steps.find(s=>s.tid==i);if(st)st.fin=1}S.tasks=S.tasks.filter(x=>x.id!=i);if(eid==i)eid=null},
+ed:i=>{eid=i;tab='tasks'},xe:()=>{eid=null},
+rt:i=>{const[id,l]=i.split('|'),t=S.tasks.find(x=>x.id==id);if(!t)return;t.pend=0;t.rated=1;const ns=l=='e'?t.st+2:l=='m'?t.st+1:0;
+if(ns>=IV.length)return msg('الدرس ده خلّص كل مراجعاته');
+if(S.tasks.some(x=>!x.done&&x.type=='rev'&&x.les==t.les&&x.rk==t.rk))return msg('عندك مراجعة جاية لنفس الدرس متجدولة بالفعل، فمقترحتش تانية');
+S.sug=S.sug.filter(g=>!(g.les==t.les&&g.kind==t.rk));S.sug.push({id:uid(),les:t.les,kind:t.rk,st:ns,date:add(t0,IV[ns])});msg('اتقترحت المراجعة الجاية بعد '+IV[ns]+' يوم')},
+ac:i=>{const s=S.sug.find(x=>x.id==i),d=v('sd'+i),l=s&&L(s.les);if(!s)return;if(!l){S.sug=S.sug.filter(x=>x.id!=i);return msg('الدرس اتحذف')}if(!d||d<t0)return msg('التاريخ فات');const c=chk(()=>{mk({title:`مراجعة ${s.kind}: ${l.title}`,type:'rev',sub:l.sub,les:l.id,rk:s.kind,st:s.st,date:d});S.sug=S.sug.filter(x=>x.id!=i)});if(!c)msg('اتضافت المراجعة')},
+sx:i=>{S.sug=S.sug.filter(x=>x.id!=i)},
+spread:()=>{const od=S.tasks.filter(t=>!t.done&&t.type!='rest'&&t.date<t0),r=dist(od,t0);
+msg(r.n?`اتوزّعت ${r.n} مهمة (اتشال وقتها المحدد)${r.u?`، و${r.u} ملقتلهاش مكان قبل الامتحان أو في الشهر الجاي`:''}`:'مفيش أيام فاضية تكفي. قلّل المهام أو زوّد الساعات.')},
+at:()=>{const ti=v('ti').trim(),ty=v('ty'),tl=v('tl'),d=v('td'),tu=+v('tu'),tt=v('tt'),l=L(tl);let s=v('ts');
+if(!ti)return msg('اكتب اسم المهمة');if(!d||d<t0)return msg('اختار تاريخ النهارده أو بعده');if(!(tu>=5&&tu<=480))return msg('المدة من 5 لـ480 دقيقة');if(tt&&tm(tt)+tu>wkM()+1440)return msg('المهمة بتعدي ميعاد الاستيقاظ');if(tt&&d==t0&&tm(tt)+tu<=nowM())return msg('الوقت ده فات');if(ty=='rev'&&!l)return msg('المراجعة لازم تتربط بدرس');if(l&&(ty=='new'||ty=='old')&&l.done)return msg('الدرس ده خلص بالفعل');if(l)s=l.sub;
+const dd=ty=='rest'?'':v('tdd'),dz=dd?v('tdt'):'';if(!dd&&v('tdt')&&ty!='rest')return msg('اختار تاريخ التسليم');if(dd&&dpast(dd,dz))return msg('موعد التسليم فات أو اليوم بدأ. اختار يوم جاي أو حدّد ساعة لسه جاية');const o={due:dd,dtm:dz};if(dd&&(tt?tm(tt)+tu>cutM(o,d):d>lastD(o)||cutM(o,d)-wkM()<tu))return msg('المهمة لازم تخلص قبل موعد التسليم. اختار وقت أو يوم أبكر');
+const c=chk(()=>{const f={title:ti,type:ty,sub:s,les:tl,date:d,time:tt,dur:tu,due:dd,dtm:dz};let t=eid&&S.tasks.find(x=>x.id==eid);const isNew=!t;if(t)Object.assign(t,f);else t=mk(f);
+if(ty=='rev'){t.rk=v('tk');if(isNew||t.st==null)t.st=Math.min(IV.length-1,S.tasks.filter(x=>x.id!=t.id&&x.les==tl&&x.type=='rev'&&x.rk==t.rk&&x.done).reduce((m,x)=>Math.max(m,(x.st??-1)+1),0))}else{t.rk='';t.st=null;t.pend=0}});
+const was=eid;eid=null;if(!c)msg(was?'اتحفظ التعديل':'اتضافت المهمة')},
+as:()=>{const n=v('sn').trim();if(!n)return msg('اكتب اسم المادة');if(S.subs.some(s=>nrm(s.name)==nrm(n)))return msg('المادة موجودة');S.subs.push({id:uid(),name:n,w:+v('sw')})},
+sd5:()=>{SB.forEach(([n,w])=>{if(!S.subs.some(s=>nrm(s.name)==nrm(n)))S.subs.push({id:uid(),name:n,w})})},
+ds:i=>{if(confirm('حذف المادة ودروسها ومهامها؟')){S.subs=S.subs.filter(s=>s.id!=i);S.les=S.les.filter(l=>l.sub!=i);S.tasks=S.tasks.filter(t=>t.sub!=i);S.sug=S.sug.filter(g=>S.les.some(l=>l.id==g.les))}},
+al:i=>{const k=v('bk'+i),ex=new Set(S.les.filter(l=>l.sub==i&&l.k==k).map(l=>l.title));let n=0;v('bl'+i).split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>{if(ex.has(x))return;ex.add(x);n++;S.les.push({id:uid(),sub:i,title:x,k,s:[0,0,0,0],done:0,dd:null})});msg(n?`اتضاف ${n} درس`:'مفيش دروس جديدة (المكرر اتتجاهل)')},
+dl:i=>{S.les=S.les.filter(l=>l.id!=i);S.sug=S.sug.filter(g=>g.les!=i);S.tasks=S.tasks.filter(t=>!(t.les==i&&t.type=='rev'&&!t.done));S.tasks.forEach(t=>{if(t.les==i){t.les='';t.pend=0}})},
+sp:i=>{const[id,k]=i.split('|'),l=L(id),n=+k;if(!l)return;if(!l.s[n]){if(l.s.slice(0,n).includes(0))return msg('خلّص الخطوات اللي قبلها الأول');l.s[n]=1}else for(let j=n;j<4;j++)l.s[j]=0;const dn=l.s.every(Boolean);
+/* مراجعة الشرح بعد يوم، ومراجعة الحل بعد يومين: عشان المراجعتين ما يتكوّموش في يوم واحد */
+if(dn&&!l.done){l.done=1;l.dd=t0;[['شرح',1],['حل',2]].forEach(([kd,n2])=>S.sug.push({id:uid(),les:l.id,kind:kd,st:0,date:add(t0,n2)}));msg('الدرس خلص. اتقترحت مراجعة الشرح بعد يوم ومراجعة الحل بعد يومين')}else if(!dn&&l.done){l.done=0;l.dd=null;S.sug=S.sug.filter(g=>g.les!=l.id)}},
+af:()=>{const d=[...document.querySelectorAll('.fd:checked')].map(x=>+x.value),n=v('fn').trim();if(!n||!d.length)return msg('اكتب الاسم واختار يوم على الأقل');if(!v('ff')||!v('fo'))return msg('اختار وقت البداية والنهاية');if(v('ff')>=v('fo'))return msg('وقت البداية لازم يسبق النهاية');S.fix.push({id:uid(),title:n,days:d,from:v('ff'),to:v('fo')})},xf:i=>{S.fix=S.fix.filter(f=>f.id!=i)},
+ss:()=>{const hh=+v('c1'),m=+v('c2'),a=+v('c3');if(!(hh>=1&&hh<=16&&m>=0&&a>=2))return msg('راجع الأرقام');if(!v('c4')||!v('c5'))return msg('اختار ميعاد النوم والاستيقاظ');const wk=tm(v('c5')),sl=tm(v('c4'))<=wk?tm(v('c4'))+1440:tm(v('c4'));if(sl-wk<240)return msg('الوقت بين الاستيقاظ والنوم قليل جدا');if(1440+wk-sl<180)return msg('نومك هيبقى أقل من 3 ساعات');if(hh*60>sl-wk)return msg('ساعات المذاكرة أكتر من الوقت بين الاستيقاظ والنوم');if(v('c6')&&v('c6')<=t0)return msg('تاريخ الامتحان لازم يكون جاي');S.set={exam:v('c6'),hrs:hh,min:m,away:a,sl:v('c4'),wk:v('c5'),ov:{}};msg('اتحفظ (تعديلات النوم لأيام معيّنة اتصفّرت)')},
+ex:()=>{S.bk=t0;const j=JSON.stringify(S);$('#bk').value=j;try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download='mazakra-backup-'+t0+'.json';a.click()}catch(e){}msg('اتحمّلت النسخة. احفظ الملف في مكان تاني غير الجهاز.')},
+fs:()=>{const dy=v('td')||t0,x=slot(dy,+v('tu')||30,cutM({due:v('tdd'),dtm:v('tdt')},dy));if(x){stp('tt',x);msg('أول وقت فاضي: '+fm(x))}else msg('مفيش وقت فاضي كفاية في اليوم ده');return'n'},
+fd:()=>{const o={due:v('tdd'),dtm:v('tdt')},u=+v('tu')||30,d=fit(t0,u,v('ty')=='rev',o.due?1:0,o);if(!d)return msg('مفيش يوم فيه مكان قبل موعد التسليم. قلّل المدة أو زوّد الساعات أو أجّل الموعد');$('#td').value=d;const x=slot(d,u,cutM(o,d));if(o.due&&x)stp('tt',x);msg('أنسب يوم (الأبكر قبل الموعد): '+dl(d)+(o.due&&x?' الساعة '+fm(x):''));return'n'},
+du:i=>{$('#tu').value=i;return'n'},
+pa:i=>{const[id,k]=i.split('|'),l=L(id);if(!l)return;const d0=lm0(),tt=slot(t0,d0);const c=chk(()=>{mk({title:l.title,type:k,sub:l.sub,les:id,date:t0,dur:d0,time:tt})});if(!c)msg(tt?'اتضافت':'اتضافت من غير ميعاد (مفيش وقت فاضي محدد)')},
+pall:()=>{const d0=lm0();chk(()=>plan().forEach(x=>mk({title:x.l.title,type:x.k,sub:x.l.sub,les:x.l.id,date:t0,dur:d0,time:slot(t0,d0)})))},
+pd:i=>{pdt=i},
+pl:()=>{const p=mkPlan(pdt,0);if(!p.rows.length&&!p.left.length)return msg('مفيش مهام تترتب في اليوم ده. أضف مهام من تبويب المهام.');pv=p},
+pl2:()=>{const p=mkPlan(pdt,1);if(!p.rows.length&&!p.left.length)return msg('مفيش مهام تترتب في اليوم ده. أضف مهام من تبويب المهام.');pv=p},
+pap:i=>{const p=pvp;if(!p)return msg('الترتيب اتغيّر، اقترحه من جديد');let r=null;
+const c=chk(()=>{p.rows.forEach(x=>{const t=S.tasks.find(y=>y.id==x.t.id);if(t&&!t.done){t.date=p.d;t.time=mm(x.a)}});if(i=='1')r=dist(p.left.map(t=>S.tasks.find(y=>y.id==t.id)).filter(Boolean),add(p.d,1))});
+if(!c)msg('اتطبّق الترتيب'+(r?` ونقلنا ${r.n} مهمة${r.u?` و${r.u} ملقتلهاش مكان`:''}`:''))},
+pcx:()=>{},
+sv:()=>{const x=v('sv');if(!x)return msg('اختار ميعاد النوم');setSl(pdt,sl2(x))},
+sh:i=>setSl(pdt,sleepM(pdt)+(+i)),
+sr:()=>{chk(()=>{delete S.set.ov[pdt]})},
+im:()=>{try{const x=JSON.parse(v('bk'));if(!Array.isArray(x.subs)||!Array.isArray(x.tasks))throw 0;if(true){S=norm(x);S.sd=1;eid=null}}catch(e){msg('النسخة مش صالحة')}}};
+const run=(f,top)=>{const y=scrollY,o=[...document.querySelectorAll('details')].map(d=>d.open);let r;try{r=f()}catch(err){console.error(err);msg('حصل خطأ غير متوقع، العملية ما اتنفذتش كاملة')}if(r==='n'){pv=pv||pvp;return}save();render();document.querySelectorAll('details').forEach((d,i)=>d.open=o[i]);scrollTo(0,top?0:y)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;pvp=pv;pv=null;run(()=>A[b.dataset.a](b.dataset.i),b.dataset.a=='go')});
+document.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.w;if(!i)return;const s=S.subs.find(x=>x.id==i);if(s){s.w=+e.target.value;pvp=pv;pv=null;run(()=>{})}});
+/* ===== المشاريع: تقسيم مشروع كبير لخطوات تتجدول كمهام عادية. القرار للمستخدم والموقع يقترح وينبّه ===== */
+const SZ=[['s','صغير'],['m','متوسط'],['l','كبير']],GEN=[['تحديد الهدف والنتيجة المطلوبة',30],['جمع المعلومات والمتطلبات',60],['التخطيط وتقسيم الشغل',45],['التنفيذ: الجزء الأول',120],['التنفيذ: الجزء الثاني',120],['مراجعة وتصحيح',60],['التسليم والإنهاء',30]],
+PTP=[[/برمج|موقع|تطبيق|كود/,[['تحديد الفكرة والمطلوب بالظبط',30],['تصميم الشكل والصفحات',90],['تجهيز الأساس والبيانات',90],['برمجة الجزء الأساسي',150],['برمجة باقي المميزات',150],['تجربة وإصلاح الأخطاء',90],['النشر والتسليم',45]]],
+[/مذاكر|امتحان|منهج|مراجعة عامة/,[['حصر المطلوب وتقسيمه لدروس',30],['فهم الشرح',120],['مذاكرة من الكتاب',120],['حل أسئلة',120],['تصحيح ومراجعة الغلطات',60],['مراجعة نهائية',60]]],
+[/بحث|تقرير|كتاب|مقال|ورقة|report/,[['تحديد الموضوع والأسئلة',30],['جمع المصادر',90],['كتابة الهيكل',45],['كتابة المسودة',150],['مراجعة وتعديل',90],['تنسيق وتسليم',45]]],
+[/سفر|رحلة|حفلة|فرح|مناسبة|نقل/,[['تحديد الميزانية والموعد',30],['البحث والمقارنة',60],['الحجز والترتيب',60],['تجهيز المستلزمات',90],['تأكيد كل حاجة قبل الموعد',30]]]];
+const pspl=(n,z)=>{const t=(PTP.find(x=>x[0].test(n))||[0,GEN])[1],k=z=='s'?.6:z=='l'?1.5:1;return t.map(([a,m])=>({id:uid(),n:a,min:Math.max(15,Math.round(m*k/5)*5)}))};
+const pj=id=>S.proj.find(p=>p.id==id),ptask=s=>s.tid&&S.tasks.find(t=>t.id==s.tid),pdone=s=>!!(s.fin||(ptask(s)||{}).done),pprog=p=>p.steps.length?Math.round(p.steps.filter(pdone).length/p.steps.length*100):0;let jop=null;
+function pwarn(p){const w=[],r=p.steps.filter(s=>!pdone(s)),m=r.reduce((a,s)=>a+s.min,0);if(!r.length)return w;
+if(p.due){const n=Math.round((pd(p.due)-pd(t0))/D);if(dpast(p.due,p.dtm))w.push('فات موعد المشروع');else{const av=availTo(p);if(m>av)w.push(`محتاج ${h(m)} ساعة والمتاح قبل الموعد ${h(av)} ساعة بس. قلّل الخطوات أو زوّد الساعات أو أجّل الموعد`);else if(n<=2)w.push('الموعد قرب جدا')}
+if(r.some(s=>{const t=ptask(s);return t&&(t.time?tm(t.time)+t.dur>cutM(p,t.date):t.date>lastD(p))}))w.push('فيه خطوات متجدولة بعد موعد المشروع')}else w.push('مفيش موعد: حدد موعد عشان التوزيع يبقى مظبوط');
+r.forEach(s=>{if(s.min>Math.min(180,S.set.hrs*60))w.push(`«${s.n}» طويلة (${s.min} د). الأفضل تقسمها`)});return w}
+function vProj(){const sb=[['','المادة (اختياري)'],...S.subs.map(s=>[s.id,s.name])];
+return `<section><h2>مشروع جديد</h2><div class="f"><input id="jn" placeholder="اسم المشروع (مثلا: ملخص الفيزياء)"><label>موعد التسليم النهائي (اختياري)<input type="date" id="jd" min="${t0}"></label><label>الساعة (اختياري)${tp('jdt','')}</label></div><div class="f"><select id="jt"><option value="p">مشروع (يتقسم لخطوات)</option><option value="t">مهمة واحدة</option></select><select id="jz">${opt(SZ,'m')}</select><select id="js">${opt(sb,'')}</select></div><button class="p" data-a="jn">اقترح التقسيم</button><small>التقسيم اقتراح حسب نوع الشغل. تقدر تعدّل وتضيف وتمسح، وبعدها «وزّع الخطوات على الأيام» ترتّبها بالترتيب جوه ساعاتك ومواعيدك الثابتة وقبل الموعد.</small></section>`+
+(S.proj.map(p=>{const pr=pprog(p),fin=p.steps.length&&pr==100,o=jop==p.id,nx=p.steps.find(s=>!pdone(s)),un=p.steps.some(s=>!pdone(s)&&!ptask(s)),ev=!fin&&p.due?dueEval().find(x=>x.o===p):null;
+return `<section><h2>${E(p.name)}</h2><small>${sp(p.due&&'الموعد '+dtx(p),p.sub&&E(sub(p.sub).name),pr+'%')}</small><div class="bar"><i style="width:${pr}%"></i></div>${ev&&!ev.ps?`<p><small>${sp('المطلوب '+h(ev.cum)+' س','المتاح قبل الموعد '+h(ev.av)+' س',ev.e&&'ممكن تخلص '+dl(ev.e))}</small></p>`:''}${fin?'<div class="wn">كل الخطوات خلصت، يبقى المشروع خلص 🎉</div>':pwarn(p).map(x=>`<div class="wn">${E(x)}</div>`).join('')}${nx&&!fin?`<p>الخطوة الجاية: <b>${E(nx.n)}</b></p>`:''}<div class="f">${un?`<button class="p" data-a="js" data-i="${p.id}">وزّع الخطوات على الأيام</button>`:''}<button data-a="jo" data-i="${p.id}">${o?'إخفاء':'الخطوات والتعديل'}</button><button data-a="jx" data-i="${p.id}">حذف</button></div>`+
+(o?`<div class="f"><label>موعد التسليم النهائي<input type="date" id="jdd${p.id}" value="${p.due||''}" min="${t0}"></label><label>الساعة (اختياري)${tp('jdz'+p.id,p.dtm||'')}</label><button data-a="jdu" data-i="${p.id}">حفظ الموعد</button></div>`+p.steps.map((s,k)=>{const t=ptask(s),dn=pdone(s),at=`data-jp="${p.id}" data-js="${s.id}"`;return `<div class="r ${dn?'dn':''}">${t?`<button class="ck" data-a="tg" data-i="${t.id}" aria-label="تم">${dn?'✓':''}</button>`:`<span class="ck" style="display:grid;place-items:center">${k+1}</span>`}<div class="g"><input ${at} data-jf="n" value="${E(s.n)}" style="width:100%"><small>${sp(t&&dl(t.date)+(t.time?' '+fm(t.time):''),!t&&!dn&&'لسه متجدولتش')}</small></div><input type="number" ${at} data-jf="min" value="${s.min}" min="5" max="480" style="width:72px">${dn||t?'':`<button data-a="ju" data-i="${p.id}|${s.id}" aria-label="فوق">↑</button><button data-a="jv" data-i="${p.id}|${s.id}" aria-label="قسّم">÷</button>`}${dn?'':`<button data-a="jd" data-i="${p.id}|${s.id}" aria-label="حذف">×</button>`}</div>`}).join('')+(o?`<div class="f"><input id="ja${p.id}" placeholder="خطوة جديدة"><button data-a="ja" data-i="${p.id}">إضافة</button></div>`:''):'')+'</section>'}).join('')||'<section><p>مفيش مشاريع لسه.</p></section>')}
+Object.assign(A,{
+jn:()=>{const n=v('jn').trim(),d=v('jd'),z=v('jz');if(!n)return msg('اكتب اسم المشروع');if(!d&&v('jdt'))return msg('اختار تاريخ الموعد');if(dpast(d,v('jdt')))return msg('الموعد فات أو اليوم بدأ. اختار يوم جاي أو حدّد ساعة لسه جاية');if(S.proj.some(p=>nrm(p.name)==nrm(n)&&pprog(p)<100))return msg('عندك مشروع شغال بنفس الاسم');
+const st=v('jt')=='t'?[{id:uid(),n,min:{s:20,m:45,l:90}[z]}]:pspl(n,z),p={id:uid(),name:n,due:d,dtm:d?v('jdt'):'',sub:v('js'),steps:st};S.proj.push(p);jop=p.id;msg('اتقسم لـ '+st.length+' خطوة. راجعها وعدّل، وبعدين وزّعها على الأيام')},
+jo:i=>{jop=jop==i?null:i},
+jx:i=>{const p=pj(i);if(!p)return;S.tasks=S.tasks.filter(t=>!(t.pj==i&&!t.done));S.tasks.forEach(t=>{if(t.pj==i)t.pj=''});S.proj=S.proj.filter(x=>x!==p)},
+ja:i=>{const p=pj(i),n=v('ja'+i).trim();if(p&&n)p.steps.push({id:uid(),n,min:45})},
+jd:i=>{const[a,b]=i.split('|'),p=pj(a),s=p&&p.steps.find(x=>x.id==b);if(!s)return;if(s.tid)S.tasks=S.tasks.filter(t=>t.id!=s.tid||t.done);p.steps=p.steps.filter(x=>x!==s)},
+ju:i=>{const[a,b]=i.split('|'),p=pj(a),k=p?p.steps.findIndex(x=>x.id==b):-1;if(k<1)return;if(p.steps[k-1].tid||pdone(p.steps[k-1]))return msg('مينفعش تتخطى خطوة متجدولة أو منتهية');p.steps.splice(k-1,0,p.steps.splice(k,1)[0])},
+jv:i=>{const[a,b]=i.split('|'),p=pj(a),k=p?p.steps.findIndex(x=>x.id==b):-1;if(k<0)return;const s=p.steps[k];if(s.min<30)return msg('الخطوة دي صغيرة');const h=Math.round(s.min/2/5)*5;s.min-=h;s.n+=' (1)';p.steps.splice(k+1,0,{id:uid(),n:s.n.replace('(1)','(2)'),min:h})},
+js:i=>{const p=pj(i);if(!p)return;if(p.due&&dpast(p.due,p.dtm))return msg('موعد المشروع فات. عدّل الموعد الأول');let last=t0,le=0,n=0,un=0,stop=0;const lim=p.due?lastD(p):add(t0,60);
+const c=chk(()=>{p.steps.forEach(s=>{if(pdone(s))return;const ex=ptask(s);if(ex){if(ex.date>last){last=ex.date;le=ex.time?tm(ex.time)+ex.dur:0}else if(ex.date==last&&ex.time)le=Math.max(le,tm(ex.time)+ex.dur);return}if(stop){un++;return}
+let d=null,tt='';for(let x=last;x<=lim;x=add(x,1)){if(load(x).all+s.min>(p.due?dayA(p,x):Math.min(capD(x),avail(x))))continue;const f=slot(x,s.min,p.due?cutM(p,x):null,x==last?le:0);if(p.due&&!f)continue;d=x;tt=f;break}
+if(!d){stop=1;un++;return}const t=mk({title:p.name+': '+s.n,type:'oth',sub:p.sub,pj:p.id,date:d,dur:s.min,time:tt,due:p.due,dtm:p.dtm});s.tid=t.id;last=d;le=tt?tm(tt)+s.min:0;n++})});
+if(!c)msg(un?`اتجدولت ${n} خطوة، و${un} ملقتلهاش مكان قبل ${p.due?'الموعد':'60 يوم'} (زوّد الساعات أو أجّل الموعد أو قسّم الخطوة)`:`اتجدولت ${n} خطوة بالترتيب، بأبكر وقت ممكن قبل الموعد`)},
+jdu:i=>{const p=pj(i);if(!p)return;const d=v('jdd'+i),z=v('jdz'+i);if(!d&&z)return msg('اختار تاريخ الموعد');if(d&&dpast(d,z))return msg('الموعد فات أو اليوم بدأ. اختار يوم جاي أو حدّد ساعة لسه جاية');const c=chk(()=>{p.due=d;p.dtm=d?z:'';S.tasks.forEach(t=>{if(t.pj==i&&!t.done){t.due=p.due;t.dtm=p.dtm}})});if(!c)msg(d?'اتحفظ الموعد':'اتشال الموعد')},
+dq:()=>{const L2=S.tasks.filter(t=>!t.done&&t.due&&t.type!='rest'&&!t.pj&&!dpast(t.due,t.dtm)).sort((a,b)=>dk(a)<dk(b)?-1:dk(a)>dk(b)?1:(a.les&&b.les?S.les.findIndex(l=>l.id==a.les)-S.les.findIndex(l=>l.id==b.les):0)||pri(b).p-pri(a).p);let n=0,u=0;const last={};
+const c=chk(()=>L2.forEach(t=>{const bad=t.date<t0||(t.time?tm(t.time)+t.dur>cutM(t,t.date):t.date>lastD(t));if(t.time&&!bad)return;const od=t.date;t.date='-';const l=t.les&&L(t.les),key=l&&(t.type=='new'||t.type=='old')?l.sub+l.k:null,from=key&&last[key]>t0?last[key]:t0,d=fit(from,t.dur,t.type=='rev',1,t);if(!d){t.date=od;u++;return}t.date=d;t.time=slot(d,t.dur,cutM(t,d))||'';if(key)last[key]=d;n++}));
+msg(n||u?`اتوزّعت ${n} مهمة بأبكر وقت قبل موعدها${u?`، و${u} ملقتلهاش مكان (زوّد الساعات أو أجّل الموعد)`:''}`:'كل المهام ذات الموعد متظبطة أو ليها وقت محدد مظبوط')}});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(!d||!d.jf)return;const p=pj(d.jp),s=p&&p.steps.find(x=>x.id==d.js);if(!s)return;pvp=pv;pv=null;
+run(()=>{if(d.jf=='n'){const x=e.target.value.trim();if(x)s.n=x}else{const x=parseInt(e.target.value);if(!(x>=5&&x<=480))return msg('المدة من 5 لـ 480 دقيقة');s.min=x}
+const t=ptask(s);if(t&&!t.done)chk(()=>{t.title=p.name+': '+s.n;t.dur=s.min})})});
+/* تحديث تلقائي لما اليوم يتغير أو ترجع للصفحة (من غير ما يمسح اللي بتكتبه) */
+const idle=()=>{const a=document.activeElement;return!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&idle())render()});
+setInterval(()=>{if(clk().d!=t0&&idle())render()},6e4);
+/* ===== المزامنة السحابية (قاعدة بيانات Claude، خاصة بحسابك) ===== */
+const CL={st:'',h:null,dirty:0};let DOC=null;
+const cst=m=>{CL.st=m;const e=$('#cl_st');if(e)e.textContent=m};
+const cp=o=>JSON.parse(JSON.stringify(o));
+const doPush=async()=>{if(!DOC){CL.dirty=1;return}try{await DOC.set(cp(S));CL.dirty=0;cst('✓ اتحفظ في السحابة '+mm(cai().m))}catch(e){CL.dirty=1;cst('⚠ مفيش اتصال، البيانات محفوظة على الجهاز وهتتزامن بعدين')}};
+const cloudPush=()=>{clearTimeout(CL.h);CL.dirty=1;cst('⏳ جاري الحفظ...');CL.h=setTimeout(doPush,1500)};
+const cloudPull=async force=>{if(!DOC)return cst('السحابة مش متاحة: افتح الرابط وانت داخل بحسابك على Claude');try{cst('⏳ بيتزامن...');const sn=await DOC.get();
+if(!sn.exists){if(sn.metadata&&sn.metadata.fromCache)return cst('بيستنى الاتصال');await doPush();return}
+const rd=cp(sn.data());
+if(!force&&(S.cts||0)>(rd.cts||0)){await doPush();return}
+if(force||(rd.cts||0)>(S.cts||0)){S=norm(rd);try{localStorage.setItem('mz1',JSON.stringify(S))}catch(e){}CL.dirty=0;if(idle())render();cst('✓ اتحمّلت آخر نسخة من السحابة')}else cst('✓ متزامن')}catch(e){cst('⚠ مفيش اتصال بالسحابة')}};
+const cloudUI=()=>`<section><h2>المزامنة السحابية</h2><small>بياناتك بتتحفظ تلقائيا في حسابك على Claude، وتفتحها من أي جهاز بتدخل منه بنفس الحساب.</small><div class="f"><button data-c="sync">زامن دلوقتي</button></div><small id="cl_st">${E(CL.st)}</small></section>`;
+document.addEventListener('click',async e=>{if(e.target.closest('[data-c]'))await cloudPull()});
+addEventListener('online',()=>{if(CL.dirty)doPush()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&idle())cloudPull()});
+(async()=>{try{if(typeof claude=='undefined')throw 0;const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=u&&await u.id();if(!db||!id)throw 0;DOC=db.doc('data/users/'+id+'/main');cloudPull()}catch(e){cst('السحابة مش متاحة: افتح الرابط وانت داخل بحسابك على Claude')}})();
+
+save(0);render();
+</script></body></html>

@@ -369,13 +369,13 @@ setInterval(()=>{if(clk().d!=t0&&idle())render()},6e4);
 const CL={st:'',h:null,dirty:0,user:''};let DOC=null,FBX=null;
 const cst=m=>{CL.st=m;const e=$('#cl_st');if(e)e.textContent=m};
 const cp=o=>JSON.parse(JSON.stringify(o));
-const doPush=async()=>{if(!DOC){CL.dirty=1;return}try{await DOC.set(cp(S));CL.dirty=0;cst('✓ اتحفظ في السحابة '+mm(cai().m))}catch(e){CL.dirty=1;cst('⚠ مفيش اتصال، البيانات محفوظة على الجهاز وهتتزامن بعدين')}};
+const doPush=async()=>{if(!DOC){CL.dirty=1;return}try{await DOC.set(cp(S));CL.dirty=0;cst('✓ اتحفظ في السحابة '+mm(cai().m))}catch(e){CL.dirty=1;console.error(e);cst('⚠ فشل الحفظ في السحابة ['+((e&&(e.code||e.message))||'?')+']، البيانات محفوظة على الجهاز')}};
 const cloudPush=()=>{clearTimeout(CL.h);CL.dirty=1;cst(DOC?'⏳ جاري الحفظ...':'سجّل دخول علشان بياناتك تتحفظ في السحابة');if(DOC)CL.h=setTimeout(doPush,1500)};
 const cloudPull=async force=>{if(!DOC)return cst('سجّل دخول علشان تتزامن');try{cst('⏳ بيتزامن...');const sn=await DOC.get();
 if(!sn.exists){if(sn.metadata&&sn.metadata.fromCache)return cst('بيستنى الاتصال');await doPush();return}
 const rd=cp(sn.data());
 if(!force&&(S.cts||0)>(rd.cts||0)){await doPush();return}
-if(force||(rd.cts||0)>(S.cts||0)){S=norm(rd);try{localStorage.setItem('mz1',JSON.stringify(S))}catch(e){}CL.dirty=0;if(idle())render();cst('✓ اتحمّلت آخر نسخة من السحابة')}else cst('✓ متزامن')}catch(e){cst('⚠ مفيش اتصال بالسحابة')}};
+if(force||(rd.cts||0)>(S.cts||0)){S=norm(rd);try{localStorage.setItem('mz1',JSON.stringify(S))}catch(e){}CL.dirty=0;if(idle())render();cst('✓ اتحمّلت آخر نسخة من السحابة')}else cst('✓ متزامن')}catch(e){console.error(e);cst('⚠ فشل الاتصال بالسحابة ['+((e&&(e.code||e.message))||'?')+']')}};
 const cloudUI=()=>CL.user?`<section><h2>حسابك والمزامنة</h2><small>داخل بحساب: <b dir="ltr">${E(CL.user)}</b><br>بياناتك بتتحفظ تلقائيا، وتفتحها من أي جهاز بنفس الإيميل وكلمة السر.</small><div class="f"><button data-c="sync">زامن دلوقتي</button><button data-c="out">تسجيل خروج</button></div><small id="cl_st">${E(CL.st)}</small></section>`:`<section><h2>حسابك والمزامنة</h2><small>مش داخل بحساب، فبياناتك على الجهاز ده بس.</small><div class="f"><button data-c="login">تسجيل الدخول / حساب جديد</button></div><small id="cl_st">${E(CL.st)}</small></section>`;
 /* شاشة الدخول */
 const AU={m:'in',b:0};

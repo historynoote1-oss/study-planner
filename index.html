@@ -109,6 +109,12 @@ nav .on:hover{background:var(--btn);color:var(--onbtn)}
 @media(prefers-reduced-transparency:reduce){section,details,nav,.tb{background:var(--solid);-webkit-backdrop-filter:none;backdrop-filter:none}details section{background:none}}
 #au{position:fixed;inset:0;z-index:100;background:var(--scene) center bottom/cover no-repeat,var(--glow),var(--sky);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
 #au[hidden]{display:none}
+#brs{position:fixed;inset:0;z-index:90;background:var(--scene) center bottom/cover no-repeat,var(--glow),var(--sky);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+#brs .bx{flex:none;width:100%;max-width:400px;background:var(--c);-webkit-backdrop-filter:var(--bl);backdrop-filter:var(--bl);border:1px solid var(--edge);border-radius:32px;padding:32px 26px;box-shadow:var(--sh);text-align:center}
+#brs h1{font:700 1.9rem/1.3 var(--fd);margin:0 0 6px}
+#brs p{margin:0 0 18px;color:var(--mut);font-size:.92rem}
+#brs .pb{width:100%;border:0;border-radius:999px;padding:14px;background:var(--btn);color:var(--onbtn);font:700 1rem var(--fb);cursor:pointer;margin-top:8px}
+#brs small{display:block;color:var(--mut);margin:6px 0 14px}
 #au .bx{width:100%;max-width:400px;background:var(--c);-webkit-backdrop-filter:var(--bl);backdrop-filter:var(--bl);border:1px solid var(--edge);border-radius:32px;padding:32px 26px;box-shadow:var(--sh)}
 #au h1{font:700 1.9rem/1.3 var(--fd);margin:0 0 6px;text-align:center}
 #au p{margin:0 0 18px;text-align:center;color:var(--mut);font-size:.92rem}
@@ -128,13 +134,13 @@ const pd=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)},add=(s,n)=>{con
 const tm=t=>+t.slice(0,2)*60+ +t.slice(3),mm=n=>String(Math.floor(n/60)).padStart(2,0)+':'+String(n%60).padStart(2,0),h=m=>Math.round(m/6)/10,uid=()=>Math.random().toString(36).slice(2,9),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fd=m=>{m=Math.round(+m||0);return m>=60?Math.floor(m/60)+' س'+(m%60?' '+m%60+' د':''):m+' د'};
 const T={new:'جديد',old:'قديم',rev:'مراجعة',ext:'حل إضافي',rest:'راحة',oth:'أخرى'},ST=['سمعت الشرح','ذاكرت من الكتاب','حليت','صححت'],IV=[1,3,7,21,45],DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],SD=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
-const SB=[['عربي',2],['إنجليزي',2],['رياضيات',4],['فيزياء',3],['كيمياء',3]],WO=[[1,'أهمية قليلة'],[2,'متوسطة'],[3,'عالية'],[4,'عالية جدا']],nrm=s=>String(s).replace(/[إأآ]/g,'ا').trim();
-const WV=1,MXD={'عربي':80,'عربيه':80,'انجليزي':60,'انجليزيه':60,'رياضيات':60,'فيزياء':60,'كيمياء':60},WK=s=>String(s).replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,'').replace(/^(اللغه|لغه)/,'').replace(/^ال/,''),WF={pf:{1:.9,2:1,3:1.08,4:1.15},dl:.35,bk:.2,ng:.2,nw:.25,lo:.85,hi:1.2,win:14,min:180,cnt:3,band:5};
+const BR={math:{n:'علمي رياضة',s:[['عربي',2],['إنجليزي',2],['رياضيات',4],['فيزياء',3],['كيمياء',3]]},sci:{n:'علمي علوم',s:[['عربي',2],['إنجليزي',2],['أحياء',4],['فيزياء',3],['كيمياء',3]]}},sbr=()=>(BR[S.set&&S.set.br]||BR.math).s,WO=[[1,'أهمية قليلة'],[2,'متوسطة'],[3,'عالية'],[4,'عالية جدا']],nrm=s=>String(s).replace(/[إأآ]/g,'ا').trim();
+const WV=1,MXD={'عربي':80,'عربيه':80,'انجليزي':60,'انجليزيه':60,'رياضيات':60,'احياء':60,'فيزياء':60,'كيمياء':60},WK=s=>String(s).replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,'').replace(/^(اللغه|لغه)/,'').replace(/^ال/,''),WF={pf:{1:.9,2:1,3:1.08,4:1.15},dl:.35,bk:.2,ng:.2,nw:.25,lo:.85,hi:1.2,win:14,min:180,cnt:3,band:5};
 let _W=null,_pc=null;
 const carryW=(o,r)=>{if(r&&Array.isArray(r.subs)&&o&&Array.isArray(o.subs))r.subs.forEach(n=>{const p=o.subs.find(x=>x.id==n.id);if(p&&n.examMaxScore==null&&p.examMaxScore!=null)n.examMaxScore=p.examMaxScore;if(p&&n.inTotal==null&&p.inTotal!=null)n.inTotal=p.inTotal});return r};
 const DF={away:5,exam:'',lec:90};
 let S={subs:[],les:[],tasks:[],fix:[],sug:[],proj:[],set:{}},tab='today',t0='',eid=null,pdt=null,pv=null,pvp=null;
-const norm=x=>{x=x&&typeof x=='object'?x:{};['subs','les','tasks','fix','sug','proj'].forEach(k=>{if(!Array.isArray(x[k]))x[k]=[]});x.tasks.forEach(t=>{if(t.time&&t.date&&tm(t.time)>=1440){t.date=add(t.date,1);t.time=mm(tm(t.time)-1440)}});x.set=Object.assign({},DF,x.set);['hrs','min','sl','wk','ov','wo'].forEach(k=>{delete x.set[k]});x.subs.forEach(s=>{if(!s||typeof s!='object')return;let m=s.examMaxScore;if(m!=null&&m!==''){m=+m;s.examMaxScore=Number.isFinite(m)&&m>0?m:null}else s.examMaxScore=null;if(s.examMaxScore==null){const d=MXD[WK(s.name)];if(d)s.examMaxScore=d}});x.set.wv=Math.max(+x.set.wv||0,WV);return x};
+const norm=x=>{x=x&&typeof x=='object'?x:{};['subs','les','tasks','fix','sug','proj'].forEach(k=>{if(!Array.isArray(x[k]))x[k]=[]});x.tasks.forEach(t=>{if(t.time&&t.date&&tm(t.time)>=1440){t.date=add(t.date,1);t.time=mm(tm(t.time)-1440)}});x.set=Object.assign({},DF,x.set);['hrs','min','sl','wk','ov','wo'].forEach(k=>{delete x.set[k]});x.subs.forEach(s=>{if(!s||typeof s!='object')return;let m=s.examMaxScore;if(m!=null&&m!==''){m=+m;s.examMaxScore=Number.isFinite(m)&&m>0?m:null}else s.examMaxScore=null;if(s.examMaxScore==null){const d=MXD[WK(s.name)];if(d)s.examMaxScore=d}});x.set.wv=Math.max(+x.set.wv||0,WV);if(!BR[x.set.br]){const hm=x.subs.some(s=>s&&WK(s.name)=='رياضيات'),hb=x.subs.some(s=>s&&WK(s.name)=='احياء');if(hm&&!hb)x.set.br='math';else if(hb&&!hm)x.set.br='sci'}return x};
 try{const x=localStorage.getItem('mz1');if(x)S=JSON.parse(x)}catch(e){}
 S=norm(S);
 const save=(b=1)=>{_W=null;_pc=null;_ps=null;if(b)S.cts=Date.now();try{localStorage.setItem('mz1',JSON.stringify(S))}catch(e){}if(b)cloudPush()},L=id=>S.les.find(l=>l.id==id),sub=id=>S.subs.find(s=>s.id==id)||{name:'بدون مادة'},msg=m=>{const e=$('#t');e.textContent=m;e.style.display='block';clearTimeout(msg.h);msg.h=setTimeout(()=>e.style.display='none',5000)};
@@ -160,7 +166,7 @@ const ms=[];for(let i=0;i<60;i+=5)ms.push(String(i).padStart(2,0));if(b&&!ms.inc
 return`<span class="tp" id="${id}" dir="ltr"><select class="th" aria-label="الساعة">${H}</select><b>:</b><select class="tn" aria-label="الدقيقة">${ms.map(x=>`<option${x==b||(!b&&x=='00')?' selected':''}>${x}</option>`).join('')}</select></span>`};
 const stp=(id,x)=>{const e=$('#'+id);if(!e||!x)return;const[a,b]=x.split(':'),M=e.querySelector('.tn');e.querySelector('.th').value=a;if(![...M.options].some(o=>o.value==b))M.add(new Option(b,b));M.value=b};
 const nowM0=()=>nowM();
-if(!S.sd){if(!S.subs.length)SB.forEach(([n,w])=>S.subs.push({id:uid(),name:n,w}));S.sd=1}
+if(!S.sd){if(BR[S.set.br]){if(!S.subs.length)sbr().forEach(([n,w])=>S.subs.push({id:uid(),name:n,w,examMaxScore:MXD[WK(n)]||null}));S.sd=1}else if(S.subs.length)S.sd=1}
 t0=clk().d;pdt=t0;
 
 /* ===== الوقت الفعلي المتاح ===== */
@@ -374,8 +380,8 @@ return `<div><b>${E(r.s.name)}</b> <small>${st[k]}</small>${r.isI?`<div class="b
 document.addEventListener('change',e=>{const d=e.target.dataset;if(!d||(d.mx==null&&d.inc==null))return;const s=S.subs.find(x=>x.id==(d.mx!=null?d.mx:d.inc));if(!s)return;
 if(d.mx!=null){const raw=e.target.value.trim();if(raw===''){s.examMaxScore=(MXD[WK(s.name)]==null?null:MXD[WK(s.name)]);if(s.examMaxScore!=null)msg('رجعت للدرجة الافتراضية')}else{const n=Math.round(+raw);if(!Number.isFinite(n)||n<1||n>1000){msg('اكتب درجة بين 1 و1000');render();return}s.examMaxScore=n}}else s.inTotal=!!e.target.checked;
 pvp=pv;pv=null;run(()=>{})});
-function vSubs(){const miss=SB.filter(([n])=>!S.subs.some(s=>nrm(s.name)==nrm(n))).map(x=>x[0]);
-return (miss.length?`<section><button class="p" data-a="sd5">أضف المواد الناقصة: ${miss.join('، ')}</button></section>`:'')+WEX()+`<section><h2>مادة جديدة</h2><div class="f"><input id="sn" placeholder="اسم المادة"><select id="sw">${opt(WO,2)}</select><input id="sx" type="number" inputmode="numeric" min="1" max="1000" placeholder="الدرجة النهائية (اختياري)"></div><button class="p" data-a="as">أضف المادة</button></section>`+S.subs.map(s=>{const ls=S.les.filter(l=>l.sub==s.id),pr=k=>{const a=ls.filter(l=>l.k==k),d=a.filter(l=>l.done).length;return`<div>${k=='old'?'القديم':'الجديد'}: ${d} من ${a.length}<div class="bar"><i style="width:${a.length?d*100/a.length:0}%"></i></div></div>`};
+function vSubs(){const miss=sbr().filter(([n])=>!S.subs.some(s=>nrm(s.name)==nrm(n))).map(x=>x[0]);
+return brSec()+(miss.length?`<section><button class="p" data-a="sd5">أضف المواد الناقصة: ${miss.join('، ')}</button></section>`:'')+WEX()+`<section><h2>مادة جديدة</h2><div class="f"><input id="sn" placeholder="اسم المادة"><select id="sw">${opt(WO,2)}</select><input id="sx" type="number" inputmode="numeric" min="1" max="1000" placeholder="الدرجة النهائية (اختياري)"></div><button class="p" data-a="as">أضف المادة</button></section>`+S.subs.map(s=>{const ls=S.les.filter(l=>l.sub==s.id),pr=k=>{const a=ls.filter(l=>l.k==k),d=a.filter(l=>l.done).length;return`<div>${k=='old'?'القديم':'الجديد'}: ${d} من ${a.length}<div class="bar"><i style="width:${a.length?d*100/a.length:0}%"></i></div></div>`};
 return `<details><summary>${E(s.name)}</summary><div class="f"><label>أهمية شخصية (تفضيل إضافي محدود الأثر)<select data-w="${s.id}">${opt(WO,s.w)}</select></label></div>${wcard(s)}${pr('old')}${pr('new')}${ls.map(l=>`<div class="r"><div class="g"><b>${E(l.title)}</b><small>${sp(l.k=='old'?'قديم':'جديد',l.done&&'خلص')}</small><div class="st">${ST.map((n,k)=>`<button class="${l.s[k]?'y':''}" data-a="sp" data-i="${l.id}|${k}">${n}</button>`).join('')}</div></div><button data-a="dl" data-i="${l.id}" aria-label="حذف">×</button></div>`).join('')}<div class="f"><textarea id="bl${s.id}" rows="3" placeholder="اكتب الدروس، كل درس في سطر"></textarea></div><div class="f"><select id="bk${s.id}">${opt([['old','قديم (متراكم)'],['new','جديد']])}</select><button data-a="al" data-i="${s.id}">أضف الدروس</button><button data-a="ds" data-i="${s.id}">حذف المادة</button></div></details>`}).join('')||''}
 
 function vMore(){const b=bal(),f=add(t0,-6),wd=S.tasks.filter(t=>t.done&&(t.dn||t.date)>=f),wm=k=>wd.filter(t=>t.type==k).reduce((a,t)=>a+t.dur,0),od=S.tasks.filter(t=>!t.done&&t.date<t0&&t.type!='rest').length,c=S.set;
@@ -389,10 +395,29 @@ const R={today:vToday,tasks:vTasks,proj:vProj,lib:vLib,subs:vSubs,more:vMore},NV
 const NI={today:'<rect x="3" y="4.5" width="18" height="16" rx="4.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><path d="m9 15 2 2 4-4"/>',tasks:'<path d="M10 6h11M10 12h11M10 18h11"/><path d="m3 6 1.5 1.5L7 4.5M3 12l1.5 1.5L7 10.5M3 18l1.5 1.5L7 16.5"/>',proj:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".55"/>',lib:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M3 11h18" opacity=".55"/>',subs:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M8.5 7.5H15M8.5 11H13"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',more:'<path d="M4 20V10M12 20V4M20 20v-7"/>'},
 HR={today:['اليوم','يومك','مترتّب','كل اللي محتاج تخلصه النهارده بالترتيب، من غير تراكم.'],tasks:['المهام','مهامك','في مكانها','اكتب بيانات المهمة والموقع يختار أنسب وقت ليها.'],proj:['المشاريع والشامل','مشاريعك','خطوة بخطوة','قسّم أي مشروع أو امتحان شامل لمهام فرعية وخلّصها بأي ترتيب.'],lib:['المنظّم','ملفاتك','مترتّبة','كل المهام والمشاريع والامتحانات الشاملة في مجلدات حسب التاريخ أو المادة أو النوع أو الحالة.'],subs:['المواد','موادك','متوازنة','الدروس وأوزان المواد وتوزيع الوقت بينها.'],more:['المتابعة','تقدّمك','بالأرقام','أرقام الأسبوع والإعدادات والنسخة الاحتياطية.']},
 heroT=()=>{const x=tab=='today'?null:HR[tab];return x?`<div class="hero"><div class="eb"><span>${x[0]}</span><i></i><span>منظّم المذاكرة</span>${tab=='today'?'<i></i><span>'+dl(t0)+'</span>':''}</div><h1>${x[1]} <em>${x[2]}</em></h1><p>${x[3]}</p></div>`:''};
-function render(){_W=null;t0=clk().d;if(!pdt||pdt<t0||pdt>add(t0,6))pdt=t0;if(eid&&!S.tasks.some(x=>x.id==eid))eid=null;$('#v').innerHTML=heroT()+R[tab]();$('#n').innerHTML=Object.entries(NV).map(([k,n])=>`<button class="${k==tab?'on':''}" data-a="go" data-i="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${NI[k]}</svg><span>${n}</span></button>`).join('');$('#tbd').textContent=dl(t0)}
+function render(){_W=null;t0=clk().d;if(!pdt||pdt<t0||pdt>add(t0,6))pdt=t0;if(eid&&!S.tasks.some(x=>x.id==eid))eid=null;$('#v').innerHTML=heroT()+R[tab]();$('#n').innerHTML=Object.entries(NV).map(([k,n])=>`<button class="${k==tab?'on':''}" data-a="go" data-i="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${NI[k]}</svg><span>${n}</span></button>`).join('');$('#tbd').textContent=dl(t0);brCheck()}
 
+
+/* ===== الشعبة: علمي رياضة / علمي علوم (المادة الخامسة رياضيات أو أحياء) ===== */
+function brUse(k,x){return S.les.some(l=>l.sub==x.id)||S.tasks.some(t=>t.sub==x.id)||S.proj.some(p=>p.sub==x.id||(p.steps||[]).some(s=>s.sub==x.id))}
+function brPlan(k){const nb=BR[k].s,ot=Object.keys(BR).filter(z=>z!=k).map(z=>BR[z].s).flat(),add=[],del=[],keep=[];
+nb.forEach(([n])=>{if(!S.subs.some(s=>WK(s.name)==WK(n)))add.push(n)});
+ot.forEach(([n])=>{if(nb.some(([m])=>WK(m)==WK(n)))return;const s=S.subs.find(x=>WK(x.name)==WK(n));if(!s)return;(brUse(k,s)?keep:del).push(s)});
+return{add,del,keep}}
+function brApply(k){const p=brPlan(k),nb=BR[k].s;
+p.del.forEach(s=>{S.subs=S.subs.filter(x=>x.id!=s.id);S.sug=S.sug.filter(g=>S.les.some(l=>l.id==g.les))});
+p.keep.forEach(s=>{s.inTotal=false;s.off='br'});
+nb.forEach(([n,w])=>{const s=S.subs.find(x=>WK(x.name)==WK(n));if(!s)S.subs.push({id:uid(),name:n,w,examMaxScore:MXD[WK(n)]||null});else if(s.off=='br'){s.inTotal=true;delete s.off}});
+S.set.br=k;S.sd=1;return p}
+function brSec(){const c=S.set.br,btn=k=>`<button class="${c==k?'p':''}" data-a="br" data-i="${k}" aria-pressed="${c==k}">${BR[k].n}</button>`;
+return `<section><h2>الشعبة</h2><div class="f">${btn('math')}${btn('sci')}</div><small>${c&&BR[c]?BR[c].n+': '+BR[c].s.map(x=>x[0]).join('، '):''}. المواد الخمس واحدة في الشعبتين ما عدا رياضيات (علمي رياضة) وأحياء (علمي علوم). تغيير الشعبة ما بيمسحش أي مادة فيها دروس أو مهام، بتفضل موجودة وخارج المجموع.</small></section>`}
+function brCheck(){let e=$('#brs');if(BR[S.set.br]){if(e)e.remove();return}
+if(!e){e=document.createElement('div');e.id='brs';document.body.appendChild(e)}
+e.innerHTML=`<div class="bx"><h1>اختار شعبتك</h1><p>الموقع هيجهّز موادك الخمس على حسب الشعبة، وتقدر تغيّرها بعدين من تبويب المواد.</p>${['math','sci'].map(k=>`<button class="pb" data-a="br0" data-i="${k}">${BR[k].n}</button><small>${BR[k].s.map(x=>x[0]).join('، ')}</small>`).join('')}</div>`}
 
 const A={go:i=>{tab=i;eid=null},
+br0:i=>{if(!BR[i])return'n';brApply(i)},
+br:i=>{if(!BR[i]||S.set.br==i){return'n'}const p=brApply(i);msg('الشعبة بقت '+BR[i].n+(p.add.length?'، اتضاف: '+p.add.join('، '):''))},
 tg:i=>{const t=S.tasks.find(x=>x.id==i);if(!t)return;t.done=t.done?0:1;t.dn=t.done?t0:null;t.ss=t.done?'dn':'st';t.pend=t.done&&!t.rated&&t.type=='rev'&&t.les&&t.st!=null&&L(t.les)?1:0;if(t.done&&t.due){const g=Math.round((pd(t.due)-pd(t0))/D);if(g>=1)msg('خلصتها قبل موعد التسليم بـ '+g+' يوم 👏')}},
 pp:i=>{const t=S.tasks.find(x=>x.id==i);if(!t)return;chk(()=>{t.date=add(t.date>t0?t.date:t0,1)})},
 dt:i=>{const q=S.tasks.find(x=>x.id==i);if(q&&q.pj&&q.done){const pp=pj(q.pj),st=pp&&pp.steps.find(s=>s.tid==i);if(st)st.fin=1}S.tasks=S.tasks.filter(x=>x.id!=i);if(eid==i)eid=null},
@@ -415,7 +440,7 @@ if(ty=='rev'){t.rk=tz.rk;if(isNew||t.st==null)t.st=tl?Math.min(IV.length-1,S.tas
 placed=t;if(isD){if(!t.done){t.done=1;t.dn=t0}if(!t.date||t.date=='-')t.date=t0;t.pend=0;t.auto=0}else{if(t.done){t.done=0;t.dn=null}if(!keep){t.date='-';t.time='';autoPlace(t);t.auto=1}}});
 const was=eid;eid=null;if(!c)msg((was?'اتحفظ التعديل':'اتضافت المهمة')+(!keep&&!isD&&placed&&placed.date>=t0?' ورتّبها الموقع يوم '+dl(placed.date)+(placed.time?' الساعة '+fm(placed.time):''):''))},
 as:()=>{const n=v('sn').trim();if(!n)return msg('اكتب اسم المادة');if(S.subs.some(s=>nrm(s.name)==nrm(n)))return msg('المادة موجودة');{const sx=Math.round(+v('sx'));S.subs.push({id:uid(),name:n,w:+v('sw'),examMaxScore:Number.isFinite(sx)&&sx>=1&&sx<=1000?sx:(MXD[WK(n)]==null?null:MXD[WK(n)])})}},
-sd5:()=>{SB.forEach(([n,w])=>{if(!S.subs.some(s=>nrm(s.name)==nrm(n)))S.subs.push({id:uid(),name:n,w,examMaxScore:(MXD[WK(n)]==null?null:MXD[WK(n)])})})},
+sd5:()=>{sbr().forEach(([n,w])=>{if(!S.subs.some(s=>nrm(s.name)==nrm(n)))S.subs.push({id:uid(),name:n,w,examMaxScore:(MXD[WK(n)]==null?null:MXD[WK(n)])})})},
 ds:i=>{if(confirm('حذف المادة ودروسها ومهامها؟')){S.subs=S.subs.filter(s=>s.id!=i);S.les=S.les.filter(l=>l.sub!=i);S.tasks=S.tasks.filter(t=>t.sub!=i);S.sug=S.sug.filter(g=>S.les.some(l=>l.id==g.les))}},
 al:i=>{const k=v('bk'+i),ex=new Set(S.les.filter(l=>l.sub==i&&l.k==k).map(l=>l.title));let n=0;v('bl'+i).split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>{if(ex.has(x))return;ex.add(x);n++;S.les.push({id:uid(),sub:i,title:x,k,s:[0,0,0,0],done:0,dd:null})});msg(n?`اتضاف ${n} درس`:'مفيش دروس جديدة (المكرر اتتجاهل)')},
 dl:i=>{S.les=S.les.filter(l=>l.id!=i);S.sug=S.sug.filter(g=>g.les!=i);S.tasks=S.tasks.filter(t=>!(t.les==i&&t.type=='rev'&&!t.done));S.tasks.forEach(t=>{if(t.les==i){t.les='';t.pend=0}})},
@@ -437,7 +462,7 @@ if(!c)msg('اتطبّق الترتيب'+(r?` ونقلنا ${r.n} مهمة${r.u?`
 pcx:()=>{},
 im:()=>{try{const x=JSON.parse(v('bk'));if(!Array.isArray(x.subs)||!Array.isArray(x.tasks))throw 0;if(true){S=norm(x);S.sd=1;eid=null}}catch(e){msg('النسخة مش صالحة')}}};
 const run=(f,top)=>{const y=scrollY,t1=tab,o=[...document.querySelectorAll('details')].map(d=>d.open);let r;try{r=f()}catch(err){console.error(err);msg('حصل خطأ غير متوقع، العملية ما اتنفذتش كاملة')}if(r==='n'){pv=pv||pvp;return}save();render();if(tab==t1&&tab!='lib')document.querySelectorAll('details').forEach((d,i)=>d.open=o[i]);scrollTo(0,top?0:y)};
-const CF={dt:i=>{const t=S.tasks.find(x=>x.id==i);return'حذف المهمة "'+(t?t.title:'')+'"؟'},dl:i=>{const l=L(i);return'حذف الدرس "'+(l?l.title:'')+'" ومراجعاته اللي لسه ما اتعملتش؟'},jx:i=>{const p=pj(i);return'حذف "'+(p?p.name:'')+'" ومهامه اللي لسه ما خلصتش؟'},jd:()=>'حذف المهمة الفرعية دي؟',jall:i=>{const p=pj(i);return'علّم كل المهام الفرعية في "'+(p?p.name:'')+'" كمكتملة؟'},xf:i=>{const f=S.fix.find(x=>x.id==i);return'حذف الموعد الثابت "'+(f?f.title:'')+'"؟'}};
+const CF={br:i=>{if(!BR[i]||S.set.br==i)return'أنت على '+(BR[i]?BR[i].n:'')+' بالفعل. كمّل؟';const p=brPlan(i),a=[];if(p.add.length)a.push('هيتضاف: '+p.add.join('، '));if(p.del.length)a.push('هيتحذف (فاضية من دروس ومهام): '+p.del.map(s=>s.name).join('، '));if(p.keep.length)a.push('هتفضل موجودة وخارج المجموع (فيها دروس أو مهام): '+p.keep.map(s=>s.name).join('، '));return'تغيير الشعبة إلى '+BR[i].n+'؟\n'+a.join('\n')},dt:i=>{const t=S.tasks.find(x=>x.id==i);return'حذف المهمة "'+(t?t.title:'')+'"؟'},dl:i=>{const l=L(i);return'حذف الدرس "'+(l?l.title:'')+'" ومراجعاته اللي لسه ما اتعملتش؟'},jx:i=>{const p=pj(i);return'حذف "'+(p?p.name:'')+'" ومهامه اللي لسه ما خلصتش؟'},jd:()=>'حذف المهمة الفرعية دي؟',jall:i=>{const p=pj(i);return'علّم كل المهام الفرعية في "'+(p?p.name:'')+'" كمكتملة؟'},xf:i=>{const f=S.fix.find(x=>x.id==i);return'حذف الموعد الثابت "'+(f?f.title:'')+'"؟'}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const cf=CF[b.dataset.a];if(cf&&!confirm(cf(b.dataset.i)))return;if(cf)UD.s=JSON.stringify(S);pvp=pv;pv=null;run(()=>A[b.dataset.a](b.dataset.i),b.dataset.a=='go');if(cf)udShow()});
 document.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.w;if(!i)return;const s=S.subs.find(x=>x.id==i);if(s){s.w=+e.target.value;pvp=pv;pv=null;run(()=>{})}});
 /* ===== المشاريع: تقسيم مشروع كبير لخطوات تتجدول كمهام عادية. القرار للمستخدم والموقع يقترح وينبّه ===== */
